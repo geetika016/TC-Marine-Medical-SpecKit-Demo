@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marine Medical Fitness Guidance Search</title>
+<style>
+  :root { --ink:#1b1b1b; --muted:#555; --line:#d6d6d6; --brand:#26374a; --link:#284162; --focus:#0535d2;
+          --ok:#1e7e34; --warn:#8a5a00; --bad:#a4262c; --bg:#f7f7f8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--brand); color:#fff; padding:14px 24px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+  header h1 { font-size:1.25rem; margin:0; } header p { margin:2px 0 0; font-size:.85rem; opacity:.9; }
+  .controls { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .controls label { font-size:.8rem; }
+  main { max-width:1100px; margin:0 auto; padding:16px 24px 48px; }
+  .notice { background:#fff4ce; border-left:6px solid #c59400; padding:10px 14px; margin:0 0 14px; }
+  [role=tablist] { display:flex; gap:4px; border-bottom:2px solid var(--line); margin-bottom:16px; }
+  [role=tab] { border:0; background:none; padding:10px 16px; font:inherit; cursor:pointer; border-bottom:3px solid transparent; }
+  [role=tab][aria-selected=true] { border-bottom-color:var(--brand); font-weight:600; }
+  button, select, textarea, input { font:inherit; }
+  button.primary { background:var(--brand); color:#fff; border:0; padding:8px 18px; border-radius:4px; cursor:pointer; }
+  button.secondary { background:#fff; border:1px solid var(--brand); color:var(--brand); padding:5px 12px; border-radius:4px; cursor:pointer; }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  textarea { width:100%; min-height:72px; padding:8px; border:1px solid #888; border-radius:4px; }
+  fieldset { border:1px solid var(--line); border-radius:6px; margin:10px 0; padding:8px 12px; }
+  legend { font-size:.9rem; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px 14px; }
+  .grid label { display:flex; flex-direction:column; font-size:.85rem; gap:2px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .badge { display:inline-block; font-size:.8rem; font-weight:600; padding:2px 10px; border-radius:12px; color:#fff; }
+  .grounded_answer { background:var(--ok); } .clarification { background:var(--warn); } .referral { background:#5c2d91; } .no_answer { background:var(--bad); }
+  .label { font-size:.8rem; color:var(--muted); margin-left:8px; font-style:italic; }
+  ul.guidance { margin:10px 0; padding-left:20px; }
+  .cite { border-left:4px solid var(--link); padding:8px 12px; margin:10px 0; background:#fafbff; }
+  .cite h4 { margin:0 0 4px; font-size:.95rem; }
+  .meta { font-size:.8rem; color:var(--muted); }
+  blockquote { margin:6px 0; white-space:pre-wrap; font-size:.92rem; }
+  .pill { display:inline-block; font-size:.72rem; padding:1px 8px; border-radius:10px; background:#e8eef7; margin-right:4px; }
+  .warn { color:var(--warn); font-size:.82rem; } .bad { color:var(--bad); }
+  details summary { cursor:pointer; font-weight:600; }
+  table { border-collapse:collapse; width:100%; font-size:.85rem; background:#fff; }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:#eef1f5; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  pre { white-space:pre-wrap; font-size:.8rem; background:#f2f2f2; padding:8px; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="t-title"></h1><p id="t-subtitle"></p></div>
+  <div class="controls">
+    <label for="role"><span id="t-demo_role"></span></label>
+    <select id="role" aria-describedby="t-demo_role">
+      <option value="staff"></option><option value="content_owner"></option><option value="reviewer"></option>
+    </select>
+    <button id="lang" class="secondary" type="button"></button>
+  </div>
+</header>
+<main>
+  <p class="notice" role="note" id="t-notice"></p>
+  <div role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="true"></button>
+    <button role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1"></button>
+    <button role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1"></button>
+  </div>
+
+  <section role="tabpanel" id="panel-ask" aria-labelledby="tab-ask">
+    <form id="ask-form">
+      <label for="question" id="t-question" style="font-weight:600"></label>
+      <textarea id="question" name="question" maxlength="1000" required></textarea>
+      <fieldset><legend id="t-context"></legend>
+        <div class="grid">
+          <label><span data-t="flag"></span><select id="ctx-flag" data-opts="unknown,canadian,foreign"></select></label>
+          <label><span data-t="role"></span><select id="ctx-role" data-opts="unknown,master,other_crew,marine_pilot"></select></label>
+          <label><span data-t="voyage"></span><select id="ctx-voyage" data-opts="unknown,domestic,international_stcw"></select></label>
+          <label><span data-t="document"></span><select id="ctx-document" data-opts="unknown,clinician_note,medical_exam_report,provisional_certificate,ministerial_certificate,decision_notice"></select></label>
+        </div>
+      </fieldset>
+      <fieldset><legend data-t="filters"></legend>
+        <div class="grid">
+          <label><span data-t="source"></span><select id="f-source"></select></label>
+          <label><span data-t="doc_type"></span><select id="f-doctype" data-opts=",legislation,web_page,bulletin,physician_guide"></select></label>
+          <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="f-comparison"><span data-t="comparison"></span></label>
+        </div>
+      </fieldset>
+      <button class="primary" type="submit" id="t-ask"></button>
+    </form>
+    <div id="result" aria-live="polite" aria-busy="false"></div>
+  </section>
+
+  <section role="tabpanel" id="panel-sources" aria-labelledby="tab-sources" hidden>
+    <div class="row"><button class="primary" type="button" id="refresh-btn"></button><span id="sources-msg" aria-live="polite"></span></div>
+    <div id="sources"></div>
+  </section>
+
+  <section role="tabpanel" id="panel-review" aria-labelledby="tab-review" hidden>
+    <div id="review" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+const UI = {{ ui | tojson }};
+let lang = localStorage.getItem("lang") || "en";
+let lastQuestion = "";
+const $ = (s, el=document) => el.querySelector(s);
+const t = k => (UI[lang] && UI[lang][k]) || k;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const role = () => $("#role").value;
+const api = (url, opts={}) => fetch(url, {...opts, headers:{"Content-Type":"application/json","X-Demo-Role":role(),...(opts.headers||{})}});
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  for (const id of ["title","subtitle","notice","question","context","ask","demo_role"]) { const el = $("#t-"+id); if (el) el.textContent = t(id); }
+  document.title = t("title");
+  $("#lang").textContent = t("lang_toggle");
+  $("#lang").setAttribute("lang", lang === "en" ? "fr" : "en");
+  $("#tab-ask").textContent = t("ask_tab"); $("#tab-sources").textContent = t("sources_tab"); $("#tab-review").textContent = t("review_tab");
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll("select[data-opts]").forEach(sel => {
+    const v = sel.value;
+    sel.innerHTML = sel.dataset.opts.split(",").map(o => `<option value="${o}">${esc(o ? t(o) : t("all"))}</option>`).join("");
+    if (v) sel.value = v;
+  });
+  [...$("#role").options].forEach(o => o.textContent = t(o.value));
+  $("#refresh-btn").textContent = t("refresh");
+  loadSourceFilter();
+}
+
+function selectTab(name) {
+  for (const n of ["ask","sources","review"]) {
+    const tab = $("#tab-"+n), panel = $("#panel-"+n), on = n === name;
+    tab.setAttribute("aria-selected", on); tab.tabIndex = on ? 0 : -1; panel.hidden = !on;
+  }
+  if (name === "sources") loadSources();
+  if (name === "review") loadReview();
+}
+document.querySelectorAll("[role=tab]").forEach((tab, i, all) => {
+  tab.addEventListener("click", () => selectTab(tab.id.slice(4)));
+  tab.addEventListener("keydown", e => {
+    if (!["ArrowRight","ArrowLeft"].includes(e.key)) return;
+    const next = all[(i + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length];
+    next.focus(); selectTab(next.id.slice(4));
+  });
+});
+
+$("#lang").addEventListener("click", () => { lang = lang === "en" ? "fr" : "en"; localStorage.setItem("lang", lang); applyLang(); $("#result").innerHTML = ""; });
+$("#role").addEventListener("change", () => { const cur = document.querySelector("[role=tab][aria-selected=true]").id.slice(4); selectTab(cur); });
+
+async function loadSourceFilter() {
+  const sel = $("#f-source"); const prev = sel.value;
+  const units = await (await api("/api/sources")).json();
+  const keys = [...new Map(units.filter(u => u.language === lang).map(u => [u.source_key, u.title])).entries()];
+  sel.innerHTML = `<option value="">${esc(t("all"))}</option>` + keys.map(([k, title]) => `<option value="${k}">${esc(title)}</option>`).join("");
+  sel.value = prev;
+}
+
+function citationHtml(c) {
+  const notes = (c.notes || []).map(n => `<div class="warn">⚠ ${esc(n)}</div>`).join("");
+  return `<article class="cite" lang="${c.language}">
+    <h4>${esc(c.source_title)} — ${esc(c.locator)}${c.heading ? " · " + esc(c.heading) : ""}</h4>
+    <div class="meta"><span class="pill">${esc(t(c.authority_level))}</span>
+      ${esc(t("edition"))}: ${esc(c.edition)} · ${esc(t("version"))}: <code>${esc(c.version_id)}</code> · ${c.language.toUpperCase()}</div>
+    <blockquote>${esc(c.excerpt)}</blockquote>${notes}
+    <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("open_source"))}: ${esc(c.locator)}<span class="sr-only"> (${esc(c.source_title)})</span></a>
+  </article>`;
+}
+
+function renderAnswer(a) {
+  const missing = a.missing_context?.length ? `<p><strong>${esc(t("missing"))}:</strong> ${a.missing_context.map(m => esc(t(m))).join(", ")}</p>` : "";
+  const notes = a.notes?.length ? `<div class="card"><strong>${esc(t("notes"))}</strong><ul>${a.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>` : "";
+  const cites = a.citations.length ? `<h3>${esc(t("sources_cited"))}</h3>${a.citations.map(citationHtml).join("")}` : "";
+  const referral = a.referral?.length ? `<h3>${esc(t("referral_route"))}</h3>${a.referral.map(citationHtml).join("")}` : "";
+  const trace = `<details class="card"><summary>${esc(t("trace"))} (${a.trace.length})</summary><table><thead><tr><th>#</th><th>Tool</th><th>Input</th><th>Output</th><th>ms</th></tr></thead><tbody>
+    ${a.trace.map((s, i) => `<tr><td>${i + 1}</td><td><code>${esc(s.tool)}</code></td><td>${esc(s.input)}</td><td>${esc(s.output)}</td><td>${s.ms}</td></tr>`).join("")}</tbody></table></details>`;
+  const flag = a.answer_id ? `<form class="card" id="flag-form"><fieldset><legend>${esc(t("flag_answer"))}</legend>
+      <div class="row">${["incorrect","outdated","unsupported"].map(k => `<label><input type="radio" name="kind" value="${k}" required> ${esc(t(k))}</label>`).join(" ")}</div>
+      <label for="flag-note">${esc(t("flag_note"))}</label><input id="flag-note" maxlength="500" style="width:100%">
+      <p><button class="secondary" type="submit">${esc(t("send_flag"))}</button> <span id="flag-msg" role="status"></span></p></fieldset></form>` : "";
+  $("#result").innerHTML = `<div class="card">
+      <h2 style="margin:0 0 6px;font-size:1.1rem"><span class="badge ${a.outcome}">${esc(t(a.outcome))}</span><span class="label">${esc(a.label)}</span></h2>
+      <ul class="guidance">${a.guidance.map(g => `<li>${esc(g)}</li>`).join("")}</ul>${missing}</div>
+    ${notes}${cites}${referral}${trace}${flag}`;
+  const form = $("#flag-form");
+  if (form) form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const kind = form.querySelector("input[name=kind]:checked").value;
+    const resp = await api(`/api/answers/${a.answer_id}/feedback`, {method:"POST", body:JSON.stringify({kind, note:$("#flag-note").value, query_text:lastQuestion})});
+    $("#flag-msg").textContent = resp.ok ? t("flag_sent") : (await resp.json()).error;
+  });
+}
+
+$("#ask-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const result = $("#result"); result.setAttribute("aria-busy", "true"); result.innerHTML = `<p>${esc(t("loading"))}</p>`;
+  lastQuestion = $("#question").value.trim();
+  const context = Object.fromEntries(["flag","role","voyage","document"].map(k => [k, $("#ctx-"+k).value]));
+  const filters = {};
+  if ($("#f-source").value) filters.source_keys = [$("#f-source").value];
+  if ($("#f-doctype").value) filters.doc_types = [$("#f-doctype").value];
+  if ($("#f-comparison").checked) filters.include_not_in_force = true;
+  try {
+    const resp = await api("/api/ask", {method:"POST", body:JSON.stringify({question:lastQuestion, language:lang, context, filters})});
+    const body = await resp.json();
+    if (!resp.ok) throw new Error(body.error);
+    renderAnswer(body);
+  } catch (err) { result.innerHTML = `<p class="bad">${esc(t("error"))} ${esc(err.message)}</p>`; }
+  result.setAttribute("aria-busy", "false");
+});
+
+async function loadSources() {
+  const units = await (await api("/api/sources")).json();
+  const owner = role() === "content_owner";
+  $("#refresh-btn").hidden = !owner;
+  const rows = units.map(u => {
+    const cur = u.current_version, pend = u.pending_versions || [];
+    const status = u.stale ? `<span class="bad">✖ ${esc(t("failed"))}</span><div class="meta">${esc(u.last_failure_reason)}</div>` : `✔ ${esc(t("ok"))}`;
+    const pendHtml = pend.map(v => `<div><code>${esc(v.version_id)}</code> ${esc(v.legal_status)}
+        ${owner ? `<button class="secondary" data-act="approve" data-v="${esc(v.version_id)}">${esc(t("approve"))}</button>
+                   <button class="secondary" data-act="reject" data-v="${esc(v.version_id)}">${esc(t("reject"))}</button>` : ""}</div>`).join("") || esc(t("none"));
+    return `<tr><td><strong>${esc(u.title)}</strong><div class="meta">${esc(u.unit_id)} · ${esc(t(u.authority_level))}</div>
+        <a href="${esc(u.approved_url)}" target="_blank" rel="noopener">${esc(t("open_source"))}</a></td>
+      <td>${cur ? `<code>${esc(cur.version_id)}</code><div class="meta">${esc(cur.edition || "")}</div>` : esc(t("none"))}</td>
+      <td>${pendHtml}</td><td>${status}</td>
+      <td class="meta">${esc(t("last_success"))}: ${esc(u.last_success_at || "–")}<br>${esc(t("last_failure"))}: ${esc(u.last_failure_at || "–")}</td>
+      <td>${owner && cur ? `<button class="secondary" data-act="retire" data-u="${esc(u.unit_id)}">${esc(t("retire"))}</button>` : ""}</td></tr>`;
+  }).join("");
+  $("#sources").innerHTML = `<table><caption class="sr-only">${esc(t("sources_tab"))}</caption><thead><tr><th>${esc(t("source"))}</th><th>${esc(t("current"))}</th>
+    <th>${esc(t("pending"))}</th><th>${esc(t("status"))}</th><th>${esc(t("last_success"))}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  $("#sources").querySelectorAll("button[data-act]").forEach(b => b.addEventListener("click", async () => {
+    const url = b.dataset.act === "retire" ? `/api/sources/${encodeURIComponent(b.dataset.u)}/retire` : `/api/sources/versions/${encodeURIComponent(b.dataset.v)}/${b.dataset.act}`;
+    const resp = await api(url, {method:"POST"});
+    $("#sources-msg").textContent = resp.ok ? `${b.dataset.act}: OK` : `${b.dataset.act}: ${(await resp.json()).error}`;
+    loadSources();
+  }));
+}
+$("#refresh-btn").addEventListener("click", async () => {
+  const resp = await api("/api/sources/refresh", {method:"POST"});
+  const res = await resp.json();
+  $("#sources-msg").textContent = resp.ok ? res.filter(r => r.result !== "unchanged").map(r => `${r.unit_id}: ${r.result}`).join("; ") || "unchanged" : res.error;
+  loadSources();
+});
+
+async function loadReview() {
+  const resp = await api("/api/review/flags");
+  if (resp.status === 403) { $("#review").innerHTML = `<p class="bad">${esc(t("forbidden"))}</p>`; return; }
+  const flags = await resp.json();
+  $("#review").innerHTML = `<h2 style="font-size:1.1rem">${esc(t("flags"))} (${flags.length})</h2>` + (flags.length ? `<table><thead><tr><th>Answer</th><th>${esc(t("feedback"))}</th><th>Outcome</th><th>Query</th><th></th></tr></thead><tbody>
+    ${flags.map(f => `<tr><td><code>${esc(f.answer_id.slice(0, 8))}</code><div class="meta">${esc(f.created_at)}</div></td><td>${esc(f.kinds)} (${f.flags})</td>
+      <td>${esc(t(f.outcome))}</td><td>${esc(f.query_text || "–")}</td><td><button class="secondary" data-a="${esc(f.answer_id)}">${esc(t("details"))}</button></td></tr>`).join("")}</tbody></table>` : `<p>${esc(t("none"))}</p>`) + `<div id="review-detail"></div>`;
+  $("#review").querySelectorAll("button[data-a]").forEach(b => b.addEventListener("click", async () => {
+    const r = await (await api(`/api/review/answers/${b.dataset.a}`)).json();
+    $("#review-detail").innerHTML = `<div class="card"><h3>${esc(t("cited_versions"))}</h3><table><thead><tr><th>Version</th><th>Status</th><th>Edition</th><th>Approved</th></tr></thead><tbody>
+      ${r.cited_versions.map(v => `<tr><td><code>${esc(v.version_id)}</code></td><td>${esc(v.approval_status)} / ${esc(v.legal_status)}</td><td>${esc(v.edition || "")}</td><td>${esc(v.approved_by || "")} ${esc(v.approved_at || "")}</td></tr>`).join("")}</tbody></table>
+      <h3>${esc(t("sources_cited"))}</h3>${r.cited_passages.map(p => `<div class="cite"><h4>${esc(p.locator)} <code>${esc(p.version_id)}</code></h4><blockquote>${esc(p.text.slice(0, 600))}</blockquote></div>`).join("")}
+      <h3>${esc(t("feedback"))}</h3><ul>${r.feedback.map(f => `<li>${esc(f.kind)} — ${esc(f.note || "")} (${esc(f.created_at)})</li>`).join("")}</ul>
+      <h3>${esc(t("config"))}</h3><pre>${esc(JSON.stringify(r.config, null, 2))}</pre>
+      <details><summary>${esc(t("trace"))}</summary><pre>${esc(JSON.stringify(r.trace, null, 2))}</pre></details></div>`;
+  }));
+}
+
+applyLang();
+</script>
+</body>
+</html>

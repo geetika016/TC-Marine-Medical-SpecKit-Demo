@@ -60,6 +60,16 @@ alternatives considered.
 - **Rationale**: Deterministic, dependency-free and adequate for about 500 passages.
 - **Alternatives considered**: Embeddings would need a model download or cloud call; they are
   deferred to the Azure profile (Foundry IQ hybrid retrieval).
+- **Amendment (implementation, 2026-12-02)**: These refinements were driven by the golden set:
+  - **Concept groups**: each query word plus its thesaurus synonyms counts as one concept.
+  - **IDF-weighted concept coverage**: at least 0.40 is needed to ground an answer. This separates
+    off-topic questions (max 0.37) from valid ones (0.43 and above).
+  - **Mild authority prior**: legislation ×1.2, TC guidance ×1.05, physician guide ×0.95.
+  - **Diversity**: one subsection per section, two passages per source.
+  - **Thesaurus scope**: an owner-maintainable EN/FR list maps how staff ask questions ("return to
+    sea", "captain", "remove a limitation") to source vocabulary ("employ", "seafarer",
+    "reconsideration"). It includes official French terms ("titulaire", "présente",
+    "réexaminer").
 
 ## R4. Agent: deterministic tool orchestration with a visible trace
 
@@ -90,6 +100,13 @@ alternatives considered.
   what the tool can or cannot do, plus the document-type distinctions required by principle II.
   It never states regulatory facts, which come only from passages.
 - **Rationale**: Keeps principles I and II both satisfied.
+- **Amendment (implementation, 2026-12-02)**: Legislation is listed before TC guidance, keeping
+  relevance order within each tier. A "controlling provision" label is shown **only** when the
+  curated discrepancy register (`data/corpus/discrepancies.json`) establishes it. A heuristic
+  label was tried during the quickstart run, and it produced an unsupported claim (TP 11343
+  labelled with CSA s. 20(1)), so it was removed. One register entry (TC validity section ↔ MPR
+  s. 275) was also withdrawn, because the controlling section for Minister-issued certificates
+  was not verified.
 
 ## R6. Source lifecycle and refresh
 

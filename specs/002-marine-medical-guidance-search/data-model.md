@@ -42,7 +42,9 @@ A logical public source in one language (a "source unit"), for example `mpr-div8
                                   └──reject──► retired             └──retire (owner)──► retired
 ```
 
-- At most one `approved` version per unit.
+- At most one `approved` **`in_force`** version per unit. An approved version with any other
+  `legal_status` (for example a proposed amendment) is comparison-only and never operative
+  (US3 AS2).
 - Retrieval uses only `approved` ∧ `in_force` versions (unless comparison mode is requested).
 
 ## RefreshLog

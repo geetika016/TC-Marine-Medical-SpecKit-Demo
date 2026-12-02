@@ -1,0 +1,78 @@
+"""Marine Medical Fitness Guidance Search – Flask app factory and CLI (T012, T044).
+
+Reference assistance only. Never a decision about an individual.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import click
+from flask import Flask
+
+from .config import default_config
+
+
+@dataclass
+class Services:
+    store: object
+    registry: object
+    retriever: object
+    agent: object
+
+
+def build_services(app: Flask) -> Services:
+    from .agent import Agent
+    from .registry import SourceRegistry
+    from .retrieval import BM25Retriever
+    from .store import RecordStore
+
+    store = RecordStore(app.config["DATABASE"])
+    registry = SourceRegistry(store, app.config["SOURCES_PATH"], app.config["PASSAGES_DIR"],
+                              app.config["MIRROR_DIR"], app.config["DISCREPANCIES_PATH"])
+    retriever = BM25Retriever(registry)
+    agent = Agent(registry, retriever, store)
+    return Services(store, registry, retriever, agent)
+
+
+def init_db(app: Flask, reset: bool = False) -> int:
+    svc: Services = app.extensions["marine"]
+    svc.store.init_schema(reset=reset)
+    seeded = svc.registry.seed()
+    svc.store.purge()
+    return seeded
+
+
+def create_app(overrides: dict | None = None) -> Flask:
+    app = Flask(__name__, instance_relative_config=True)
+    Path(app.instance_path).mkdir(parents=True, exist_ok=True)
+    app.config.update(default_config(Path(app.instance_path)))
+    app.config.update(overrides or {})
+    app.json.ensure_ascii = False
+    app.json.sort_keys = False
+
+    app.extensions["marine"] = build_services(app)
+    init_db(app)
+
+    from .api import bp
+    app.register_blueprint(bp)
+
+    @app.cli.command("init-db")
+    @click.option("--reset", is_flag=True, help="Drop all tables (answers, feedback, versions) and reseed.")
+    def init_db_cmd(reset: bool) -> None:
+        n = init_db(app, reset=reset)
+        click.echo(f"Database ready at {app.config['DATABASE']} ({n} source units seeded).")
+
+    @app.cli.command("refresh")
+    def refresh_cmd() -> None:
+        for r in app.extensions["marine"].registry.refresh():
+            click.echo(f"{r['unit_id']:20s} {r['result']:16s} {r['reason'] or ''}")
+
+    @app.cli.command("purge")
+    @click.option("--days", default=None, type=int, help="Override retention (default 90 days).")
+    def purge_cmd(days: int | None) -> None:
+        store = app.extensions["marine"].store
+        n = store.purge(days) if days is not None else store.purge()
+        click.echo(f"Purged {n} answer record(s).")
+
+    return app

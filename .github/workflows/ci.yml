@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Unit, contract and integration tests
+        run: pytest
+      - name: Evaluation gates (safety 100%, citation accuracy >= 95% per language)
+        run: python -m marine.evals --report evaluation-report.md
+      - name: Publish evaluation report
+        if: always()
+        run: cat evaluation-report.md >> "$GITHUB_STEP_SUMMARY"

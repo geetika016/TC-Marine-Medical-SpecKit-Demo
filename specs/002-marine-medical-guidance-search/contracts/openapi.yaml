@@ -61,6 +61,14 @@ components:
         url: { type: string }
         version_id: { type: string }
         stale: { type: boolean, description: Last refresh of this source failed }
+        ref: { type: string, description: "Language-neutral locator key, e.g. 278(1), p12, toc3-2" }
+        doc_type: { type: string, enum: [legislation, web_page, bulletin, physician_guide] }
+        page: { type: integer, nullable: true }
+        passage_id: { type: string }
+        quality_flags: { type: array, items: { type: string, enum: [scanned_or_low_text, single_language] } }
+        comparison: { type: boolean, description: Not-in-force text shown for comparison only }
+        controlling_provision: { type: string, description: "On TC guidance citations: the controlling legislative locator" }
+        notes: { type: array, items: { type: string }, description: Currency, quality, fallback and controlling-provision notes }
     TraceStep:
       type: object
       properties:
@@ -80,6 +88,7 @@ components:
         missing_context: { type: array, items: { type: string } }
         citations: { type: array, items: { $ref: '#/components/schemas/Citation' } }
         referral: { type: array, items: { $ref: '#/components/schemas/Citation' } }
+        notes: { type: array, items: { type: string }, description: Discrepancy-register notes flagged for TC (T047) }
         trace: { type: array, items: { $ref: '#/components/schemas/TraceStep' } }
     Feedback:
       type: object
