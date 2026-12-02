@@ -20,6 +20,7 @@ import io
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -36,13 +37,29 @@ def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+class _AllowListRedirects(urllib.request.HTTPRedirectHandler):
+    """Re-check every redirect target: HTTPS only, and only to hosts of approved URLs (SEC-05)."""
+
+    def __init__(self, hosts: set[str]):
+        super().__init__()
+        self.hosts = hosts
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urllib.parse.urlparse(newurl)
+        if target.scheme != "https" or target.hostname not in self.hosts:
+            raise PermissionError(f"Redirect to non-approved location refused: {newurl}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def fetch(url: str, allowed: set[str], cache: Path | None, cache_name: str) -> bytes:
     if url not in allowed:
         raise PermissionError(f"URL not on the approved allow-list: {url}")
     if cache and (cache / cache_name).exists():
         return (cache / cache_name).read_bytes()
+    hosts = {urllib.parse.urlparse(u).hostname for u in allowed}
+    opener = urllib.request.build_opener(_AllowListRedirects(hosts))
     req = urllib.request.Request(url, headers={"User-Agent": "marine-guidance-curator/0.1"})
-    with urllib.request.urlopen(req, timeout=90) as resp:
+    with opener.open(req, timeout=90) as resp:
         return resp.read()
 
 

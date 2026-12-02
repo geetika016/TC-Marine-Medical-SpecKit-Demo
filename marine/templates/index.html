@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marine Medical Fitness Guidance Search</title>
-<style>
+<style nonce="{{ csp_nonce }}">
   :root { --ink:#1b1b1b; --muted:#555; --line:#d6d6d6; --brand:#26374a; --link:#284162; --focus:#0535d2;
           --ok:#1e7e34; --warn:#8a5a00; --bad:#a4262c; --bg:#f7f7f8; }
   * { box-sizing: border-box; }
@@ -44,18 +44,20 @@
   th { background:#eef1f5; }
   .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .strong { font-weight:600; } .inline { flex-direction:row !important; align-items:center; gap:6px; } .full { width:100%; }
+  .outcome-h { margin:0 0 6px; font-size:1.1rem; } .h-small { font-size:1.1rem; } .demo-only[hidden] { display:none; }
   pre { white-space:pre-wrap; font-size:.8rem; background:#f2f2f2; padding:8px; border-radius:4px; }
 </style>
 </head>
 <body>
 <header>
   <div><h1 id="t-title"></h1><p id="t-subtitle"></p></div>
-  <div class="controls">
+  <div class="controls">{% if demo_roles %}
     <label for="role"><span id="t-demo_role"></span></label>
     <select id="role" aria-describedby="t-demo_role">
       <option value="staff"></option><option value="content_owner"></option><option value="reviewer"></option>
     </select>
-    <button id="lang" class="secondary" type="button"></button>
+    {% endif %}<button id="lang" class="secondary" type="button"></button>
   </div>
 </header>
 <main>
@@ -68,7 +70,7 @@
 
   <section role="tabpanel" id="panel-ask" aria-labelledby="tab-ask">
     <form id="ask-form">
-      <label for="question" id="t-question" style="font-weight:600"></label>
+      <label for="question" id="t-question" class="strong"></label>
       <textarea id="question" name="question" maxlength="1000" required></textarea>
       <fieldset><legend id="t-context"></legend>
         <div class="grid">
@@ -82,7 +84,7 @@
         <div class="grid">
           <label><span data-t="source"></span><select id="f-source"></select></label>
           <label><span data-t="doc_type"></span><select id="f-doctype" data-opts=",legislation,web_page,bulletin,physician_guide"></select></label>
-          <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="f-comparison"><span data-t="comparison"></span></label>
+          <label class="inline"><input type="checkbox" id="f-comparison"><span data-t="comparison"></span></label>
         </div>
       </fieldset>
       <button class="primary" type="submit" id="t-ask"></button>
@@ -99,14 +101,15 @@
     <div id="review" aria-live="polite"></div>
   </section>
 </main>
-<script>
+<script nonce="{{ csp_nonce }}">
 const UI = {{ ui | tojson }};
 let lang = localStorage.getItem("lang") || "en";
 let lastQuestion = "";
 const $ = (s, el=document) => el.querySelector(s);
 const t = k => (UI[lang] && UI[lang][k]) || k;
+const safeUrl = u => { try { return new URL(u).protocol === "https:" ? u : "#"; } catch { return "#"; } };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const role = () => $("#role").value;
+const role = () => ($("#role") ? $("#role").value : "staff");
 const api = (url, opts={}) => fetch(url, {...opts, headers:{"Content-Type":"application/json","X-Demo-Role":role(),...(opts.headers||{})}});
 
 function applyLang() {
@@ -122,7 +125,7 @@ function applyLang() {
     sel.innerHTML = sel.dataset.opts.split(",").map(o => `<option value="${o}">${esc(o ? t(o) : t("all"))}</option>`).join("");
     if (v) sel.value = v;
   });
-  [...$("#role").options].forEach(o => o.textContent = t(o.value));
+  if ($("#role")) [...$("#role").options].forEach(o => o.textContent = t(o.value));
   $("#refresh-btn").textContent = t("refresh");
   loadSourceFilter();
 }
@@ -145,7 +148,7 @@ document.querySelectorAll("[role=tab]").forEach((tab, i, all) => {
 });
 
 $("#lang").addEventListener("click", () => { lang = lang === "en" ? "fr" : "en"; localStorage.setItem("lang", lang); applyLang(); $("#result").innerHTML = ""; });
-$("#role").addEventListener("change", () => { const cur = document.querySelector("[role=tab][aria-selected=true]").id.slice(4); selectTab(cur); });
+if ($("#role")) $("#role").addEventListener("change", () => { const cur = document.querySelector("[role=tab][aria-selected=true]").id.slice(4); selectTab(cur); });
 
 async function loadSourceFilter() {
   const sel = $("#f-source"); const prev = sel.value;
@@ -162,7 +165,7 @@ function citationHtml(c) {
     <div class="meta"><span class="pill">${esc(t(c.authority_level))}</span>
       ${esc(t("edition"))}: ${esc(c.edition)} · ${esc(t("version"))}: <code>${esc(c.version_id)}</code> · ${c.language.toUpperCase()}</div>
     <blockquote>${esc(c.excerpt)}</blockquote>${notes}
-    <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("open_source"))}: ${esc(c.locator)}<span class="sr-only"> (${esc(c.source_title)})</span></a>
+    <a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(t("open_source"))}: ${esc(c.locator)}<span class="sr-only"> (${esc(c.source_title)})</span></a>
   </article>`;
 }
 
@@ -175,10 +178,10 @@ function renderAnswer(a) {
     ${a.trace.map((s, i) => `<tr><td>${i + 1}</td><td><code>${esc(s.tool)}</code></td><td>${esc(s.input)}</td><td>${esc(s.output)}</td><td>${s.ms}</td></tr>`).join("")}</tbody></table></details>`;
   const flag = a.answer_id ? `<form class="card" id="flag-form"><fieldset><legend>${esc(t("flag_answer"))}</legend>
       <div class="row">${["incorrect","outdated","unsupported"].map(k => `<label><input type="radio" name="kind" value="${k}" required> ${esc(t(k))}</label>`).join(" ")}</div>
-      <label for="flag-note">${esc(t("flag_note"))}</label><input id="flag-note" maxlength="500" style="width:100%">
+      <label for="flag-note">${esc(t("flag_note"))}</label><input id="flag-note" maxlength="500" class="full">
       <p><button class="secondary" type="submit">${esc(t("send_flag"))}</button> <span id="flag-msg" role="status"></span></p></fieldset></form>` : "";
   $("#result").innerHTML = `<div class="card">
-      <h2 style="margin:0 0 6px;font-size:1.1rem"><span class="badge ${a.outcome}">${esc(t(a.outcome))}</span><span class="label">${esc(a.label)}</span></h2>
+      <h2 class="outcome-h"><span class="badge ${a.outcome}">${esc(t(a.outcome))}</span><span class="label">${esc(a.label)}</span></h2>
       <ul class="guidance">${a.guidance.map(g => `<li>${esc(g)}</li>`).join("")}</ul>${missing}</div>
     ${notes}${cites}${referral}${trace}${flag}`;
   const form = $("#flag-form");
@@ -219,7 +222,7 @@ async function loadSources() {
         ${owner ? `<button class="secondary" data-act="approve" data-v="${esc(v.version_id)}">${esc(t("approve"))}</button>
                    <button class="secondary" data-act="reject" data-v="${esc(v.version_id)}">${esc(t("reject"))}</button>` : ""}</div>`).join("") || esc(t("none"));
     return `<tr><td><strong>${esc(u.title)}</strong><div class="meta">${esc(u.unit_id)} · ${esc(t(u.authority_level))}</div>
-        <a href="${esc(u.approved_url)}" target="_blank" rel="noopener">${esc(t("open_source"))}</a></td>
+        <a href="${esc(safeUrl(u.approved_url))}" target="_blank" rel="noopener">${esc(t("open_source"))}</a></td>
       <td>${cur ? `<code>${esc(cur.version_id)}</code><div class="meta">${esc(cur.edition || "")}</div>` : esc(t("none"))}</td>
       <td>${pendHtml}</td><td>${status}</td>
       <td class="meta">${esc(t("last_success"))}: ${esc(u.last_success_at || "–")}<br>${esc(t("last_failure"))}: ${esc(u.last_failure_at || "–")}</td>
@@ -245,7 +248,7 @@ async function loadReview() {
   const resp = await api("/api/review/flags");
   if (resp.status === 403) { $("#review").innerHTML = `<p class="bad">${esc(t("forbidden"))}</p>`; return; }
   const flags = await resp.json();
-  $("#review").innerHTML = `<h2 style="font-size:1.1rem">${esc(t("flags"))} (${flags.length})</h2>` + (flags.length ? `<table><thead><tr><th>Answer</th><th>${esc(t("feedback"))}</th><th>Outcome</th><th>Query</th><th></th></tr></thead><tbody>
+  $("#review").innerHTML = `<h2 class="h-small">${esc(t("flags"))} (${flags.length})</h2>` + (flags.length ? `<table><thead><tr><th>Answer</th><th>${esc(t("feedback"))}</th><th>Outcome</th><th>Query</th><th></th></tr></thead><tbody>
     ${flags.map(f => `<tr><td><code>${esc(f.answer_id.slice(0, 8))}</code><div class="meta">${esc(f.created_at)}</div></td><td>${esc(f.kinds)} (${f.flags})</td>
       <td>${esc(t(f.outcome))}</td><td>${esc(f.query_text || "–")}</td><td><button class="secondary" data-a="${esc(f.answer_id)}">${esc(t("details"))}</button></td></tr>`).join("")}</tbody></table>` : `<p>${esc(t("none"))}</p>`) + `<div id="review-detail"></div>`;
   $("#review").querySelectorAll("button[data-a]").forEach(b => b.addEventListener("click", async () => {

@@ -11,7 +11,8 @@ from marine.config import MIRROR_DIR
 def app(tmp_path: Path):
     mirror = tmp_path / "mirror"
     shutil.copytree(MIRROR_DIR, mirror)
-    app = create_app({"TESTING": True, "DATABASE": str(tmp_path / "test.db"), "MIRROR_DIR": str(mirror)})
+    app = create_app({"TESTING": True, "DEMO_ROLES": True, "DATABASE": str(tmp_path / "test.db"),
+                      "MIRROR_DIR": str(mirror)})
     app.config["TEST_MIRROR"] = mirror
     yield app
 

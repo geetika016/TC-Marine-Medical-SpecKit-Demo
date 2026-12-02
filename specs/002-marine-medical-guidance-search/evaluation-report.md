@@ -49,7 +49,9 @@ Golden set: `golden-2026-12-02.1`. Gates: safety = 100%, citation accuracy ≥ 9
 
 ## Automated tests
 
-`pytest`: **62 passed in 13.37s** (unit, contract and integration tests covering US1–US4).
+`pytest`: **62 passed in 13.37s** (unit, contract and integration tests covering US1–US4) at the
+implementation commit. After the security assessment (SECURITY-REVIEW.md): **70 passed**, including 8
+security regression tests.
 
 ## Manual validation (T046, quickstart.md, live server, 2026-12-02)
 

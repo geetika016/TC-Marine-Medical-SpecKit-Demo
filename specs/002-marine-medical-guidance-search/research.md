@@ -126,7 +126,9 @@ alternatives considered.
 
 - **Decision**: The roles `staff`, `content_owner` and `reviewer` are supplied by an
   `X-Demo-Role` header, which the UI sets from a role selector. Endpoints enforce roles
-  server-side and return 403 otherwise.
+  server-side and return 403 otherwise. **Amendment (security review, 2026-12-02):** the header
+  is honoured only when `MARINE_DEMO_ROLES=1` (off by default) and only on localhost. Audit fields
+  record `demo-role:<role> (unauthenticated)`. See SECURITY-REVIEW.md SEC-01.
 - **Rationale**: Demonstrates FR-009 and SC-005 without an identity provider. In production this
   maps to Entra ID app roles (as in MAAT P0). The selector is clearly marked as demo-only.
 

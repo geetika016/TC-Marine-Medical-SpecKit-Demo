@@ -16,9 +16,48 @@ def svc():
     return current_app.extensions["marine"]
 
 
+DOC_TYPES = {"legislation", "web_page", "bulletin", "physician_guide"}
+
+
 def current_role() -> str:
+    """Demo-only role switch (research R7). Header roles are honoured ONLY when DEMO_ROLES is
+    enabled (env MARINE_DEMO_ROLES=1); otherwise every caller is Staff. Production must take roles
+    from a validated Entra ID token instead (SECURITY-REVIEW.md, SEC-01)."""
+    if not current_app.config.get("DEMO_ROLES"):
+        return Role.STAFF.value
     value = request.headers.get("X-Demo-Role", Role.STAFF.value)
     return value if value in {r.value for r in Role} else Role.STAFF.value
+
+
+def actor() -> str:
+    """Audit identity. Demo roles are unauthenticated, so record them as such (SEC-01)."""
+    return f"demo-role:{current_role()} (unauthenticated)"
+
+
+def validated_filters(raw) -> dict:
+    """Whitelist and type-check filters so only validated values reach the agent and its stored trace."""
+    if raw in (None, {}):
+        return {}
+    if not isinstance(raw, dict) or set(raw) - {"source_keys", "doc_types", "include_not_in_force"}:
+        abort(400, "filters may only contain source_keys, doc_types and include_not_in_force")
+    known = {s["source_key"] for s in svc().registry.units()}
+    out: dict = {}
+    keys = raw.get("source_keys") or []
+    if not isinstance(keys, list) or len(keys) > 10 or any(k not in known for k in keys):
+        abort(400, "filters.source_keys must be a list of known source keys")
+    types = raw.get("doc_types") or []
+    if not isinstance(types, list) or any(t not in DOC_TYPES for t in types):
+        abort(400, f"filters.doc_types must be a list drawn from {sorted(DOC_TYPES)}")
+    flag = raw.get("include_not_in_force", False)
+    if not isinstance(flag, bool):
+        abort(400, "filters.include_not_in_force must be a boolean")
+    if keys:
+        out["source_keys"] = keys
+    if types:
+        out["doc_types"] = types
+    if flag:
+        out["include_not_in_force"] = True
+    return out
 
 
 def require_role(*roles: Role):
@@ -39,7 +78,7 @@ def bad_request(err):
 
 @bp.get("/")
 def index():
-    return render_template("index.html", ui=UI)
+    return render_template("index.html", ui=UI, demo_roles=bool(current_app.config.get("DEMO_ROLES")))
 
 
 @bp.get("/healthz")
@@ -62,9 +101,7 @@ def ask():
         context = ScenarioContext.from_dict(body.get("context"))
     except ValueError as exc:
         abort(400, str(exc))
-    filters = body.get("filters") or {}
-    if not isinstance(filters, dict):
-        abort(400, "filters must be an object")
+    filters = validated_filters(body.get("filters"))
     return jsonify(svc().agent.answer(question, language, context, filters))
 
 
@@ -125,7 +162,7 @@ def refresh():
 @require_role(Role.CONTENT_OWNER)
 def approve(version_id: str):
     try:
-        return jsonify(svc().registry.approve(version_id, by=current_role()))
+        return jsonify(svc().registry.approve(version_id, by=actor()))
     except KeyError:
         abort(404)
     except ValueError as exc:
@@ -136,7 +173,7 @@ def approve(version_id: str):
 @require_role(Role.CONTENT_OWNER)
 def reject(version_id: str):
     try:
-        return jsonify(svc().registry.reject(version_id, by=current_role()))
+        return jsonify(svc().registry.reject(version_id, by=actor()))
     except KeyError:
         abort(404)
     except ValueError as exc:
@@ -147,7 +184,7 @@ def reject(version_id: str):
 @require_role(Role.CONTENT_OWNER)
 def retire(unit_id: str):
     try:
-        n = svc().registry.retire(unit_id, by=current_role())
+        n = svc().registry.retire(unit_id, by=actor())
     except KeyError:
         abort(404)
     return jsonify(unit_id=unit_id, retired_versions=n)

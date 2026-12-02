@@ -4,11 +4,13 @@ Reference assistance only. Never a decision about an individual.
 """
 from __future__ import annotations
 
+import os
+import secrets
 from dataclasses import dataclass
 from pathlib import Path
 
 import click
-from flask import Flask
+from flask import Flask, g
 
 from .config import default_config
 
@@ -47,7 +49,13 @@ def create_app(overrides: dict | None = None) -> Flask:
     app = Flask(__name__, instance_relative_config=True)
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
     app.config.update(default_config(Path(app.instance_path)))
+    # Demo role switch is OFF unless explicitly enabled (SECURITY-REVIEW.md SEC-01).
+    app.config["DEMO_ROLES"] = os.environ.get("MARINE_DEMO_ROLES", "").lower() in {"1", "true", "yes"}
     app.config.update(overrides or {})
+    if app.config["DEMO_ROLES"]:
+        # Header-supplied roles are only acceptable on a local machine (SEC-06: DNS rebinding).
+        if not app.config.get("TRUSTED_HOSTS"):
+            app.config["TRUSTED_HOSTS"] = ["127.0.0.1", "localhost"]
     app.json.ensure_ascii = False
     app.json.sort_keys = False
 
@@ -56,6 +64,26 @@ def create_app(overrides: dict | None = None) -> Flask:
 
     from .api import bp
     app.register_blueprint(bp)
+
+    @app.before_request
+    def _nonce() -> None:
+        g.csp_nonce = secrets.token_urlsafe(16)
+
+    @app.context_processor
+    def _inject_nonce() -> dict:
+        return {"csp_nonce": g.get("csp_nonce", "")}
+
+    @app.after_request
+    def _security_headers(resp):
+        # SEC-03: defence in depth around the client-side escaping in index.html.
+        nonce = g.get("csp_nonce", "")
+        resp.headers["Content-Security-Policy"] = (
+            f"default-src 'self'; script-src 'self' 'nonce-{nonce}'; style-src 'self' 'nonce-{nonce}'; "
+            "img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        resp.headers["X-Frame-Options"] = "DENY"
+        resp.headers["Referrer-Policy"] = "no-referrer"
+        return resp
 
     @app.cli.command("init-db")
     @click.option("--reset", is_flag=True, help="Drop all tables (answers, feedback, versions) and reseed.")

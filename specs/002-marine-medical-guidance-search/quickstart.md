@@ -30,6 +30,7 @@ code 0.
 ## 2. Run the app
 
 ```powershell
+$env:MARINE_DEMO_ROLES = "1"     # enables the demo role selector (localhost only; see SECURITY-REVIEW.md SEC-01)
 flask --app marine run
 ```
 
