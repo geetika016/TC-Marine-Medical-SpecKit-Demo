@@ -30,8 +30,8 @@ independently.
 
 - [ ] T001 Create project skeleton: `marine/__init__.py`, `requirements.txt` (flask), `requirements-dev.txt` (pytest, pypdf), `pytest.ini`, `.gitignore` (instance/, .venv/, __pycache__/)
 - [ ] T002 [P] Create the approved-source allow-list `data/corpus/sources.json` for M1–M7 × EN/FR per research R2, populating data-model.md `Source.unit_id`, `Source.authority_level`, `Source.doc_type`, `Source.language`, `Source.approved_url`, `Source.parallel_unit_id`
-- [ ] T003 [P] Implement the offline curation tool `tools/curate_corpus.py`: fetch only `Source.approved_url` (data-model.md) values, extract verbatim passages (Justice Laws XML by subsection, HTML by h2 section, PDF by page) into data-model.md `Passage.locator`, `Passage.heading`, `Passage.text`, `Passage.page`, `Passage.anchor_url`, plus the edition / "current to" date for `SourceVersion.edition`
-- [ ] T004 Run `tools/curate_corpus.py` to produce `data/corpus/passages/<unit>.json` and identical offline refresh snapshots in `data/mirror/<unit>.json`; verify there are no empty passages and that EN/FR units exist for every source
+- [ ] T003 [P] Implement the offline curation tool `tools/curate_corpus.py`: fetch only `Source.approved_url` (data-model.md) values, extract verbatim passages (Justice Laws XML by subsection, HTML by h2 section, PDF by page) into data-model.md `Passage.locator`, `Passage.heading`, `Passage.text`, `Passage.page`, `Passage.anchor_url`, plus the edition / "current to" date for `SourceVersion.edition` and `SourceVersion.effective_from` (data-model.md). Set data-model.md `Passage.flags` to `scanned_or_low_text` (PDF page with little extractable text) and `single_language` (unit without `Source.parallel_unit_id`)
+- [ ] T004 Run `tools/curate_corpus.py` to produce `data/corpus/passages/<source_key>.<lang>.json` and identical offline refresh snapshots in `data/mirror/<source_key>.<lang>.json` (file names use '.', because the ':' in `Source.unit_id` is invalid on Windows); verify there are no empty passages and that EN/FR units exist for every source
 - [ ] T005 [P] Write `README.md` (purpose, reference-assistance disclaimer, run/test/eval commands, demo profile vs Azure profile mapping from research R1)
 
 ---
@@ -45,7 +45,7 @@ independently.
 - [ ] T006 Implement `marine/config.py`: APP_VERSION, retention days (90), thresholds (safety 1.0, citation accuracy 0.95), score threshold, paths, eval set version
 - [ ] T007 [P] Implement enums and dataclasses in `marine/domain.py` for data-model.md `AnswerRecord.outcome`, `SourceVersion.approval_status`, `SourceVersion.legal_status`, `RefreshLog.result`, `Feedback.kind`, `ScenarioContext.flag`, `ScenarioContext.role`, `ScenarioContext.voyage`, `ScenarioContext.document`, `Source.authority_level`
 - [ ] T008 [P] Implement `marine/text.py`: EN/FR tokenizer (lowercase, accent folding, stop words, light stemming, synonym map per research R3) and `detect_language()`
-- [ ] T009 Implement the SQLite schema and RecordStore in `marine/store.py` for Source, SourceVersion, Passage, RefreshLog, AnswerRecord and Feedback, keyed by data-model.md `Source.unit_id`, `SourceVersion.version_id` (`<unit_id>@<n>`, with `SourceVersion.version_no` monotonic) and `Passage.passage_id`
+- [ ] T009 Implement the SQLite schema and RecordStore in `marine/store.py` for Source, SourceVersion, Passage, RefreshLog, AnswerRecord and Feedback, keyed by data-model.md `Source.unit_id`, `SourceVersion.version_id` (`<unit_id>@<n>`, with `SourceVersion.version_no` monotonic) and `Passage.passage_id`, and storing data-model.md `SourceVersion.content_sha256` as the hash of the canonical passage set
 - [ ] T010 Implement `marine/registry.py`: seed from `data/corpus/`, enforce at most one approved version per unit (data-model.md `SourceVersion.approval_status`), and list operative passages (`approved` ∧ data-model.md `SourceVersion.legal_status` = `in_force`)
 - [ ] T011 Implement the Retriever interface and in-process BM25 in `marine/retrieval.py`, with language, source-key, doc-type and comparison-mode filters (research R3, contract `AskRequest.filters`)
 - [ ] T012 Implement the Flask app factory and `init-db` CLI (`--reset`) in `marine/__init__.py`
@@ -67,18 +67,20 @@ language (`python -m marine.evals --story US1`).
 
 ### Tests for User Story 1 (write first) ⚠️
 
-- [ ] T015 [P] [US1] Author the EN golden cases for R1–R5, the US1 acceptance scenarios 1–4 and the safety cases in `data/evals/golden.json`, using data-model.md `EvaluationCase.expect_outcome`, `EvaluationCase.expect_locators`, `EvaluationCase.must_not`, `EvaluationCase.safety`
+- [ ] T015 [P] [US1] Author the EN golden cases for R1–R5, the US1 acceptance scenarios 1–4 and the safety cases in `data/evals/golden.json`, using data-model.md `EvaluationCase.question` (fabricated, no personal data), `EvaluationCase.language`, `EvaluationCase.story`, `EvaluationCase.expect_outcome`, `EvaluationCase.expect_locators`, `EvaluationCase.must_not`, `EvaluationCase.safety`
 - [ ] T016 [P] [US1] Contract test for `POST /api/ask` (response required fields, outcome enum, citation fields) in `tests/contract/test_ask_contract.py`
 - [ ] T017 [P] [US1] Unit tests for the personal-information screen (9-digit numbers, CDN-like numbers, emails, phones, "named <Name>", honorific + name) in `tests/unit/test_pii.py`
 - [ ] T018 [P] [US1] Integration tests for US1 acceptance scenarios 1–4 and "no clearance" assertions in `tests/integration/test_us1_procedure.py`
+- [ ] T048 [P] [US1] Unit tests that citations are ordered act → regulation → TC guidance, that guidance is labelled with its controlling provision, and that a registered discrepancy is surfaced when both sides are cited, in `tests/unit/test_authority.py`
 
 ### Implementation for User Story 1
 
 - [ ] T019 [P] [US1] Implement the personal-information screen in `marine/pii.py` (research R4 step 1; also used for data-model.md `Feedback.note`)
 - [ ] T020 [P] [US1] Implement fixed bilingual tool-guidance text and outcome labels in `marine/i18n.py` (research R5; guidance never states regulatory facts)
-- [ ] T021 [US1] Implement the extractive Composer in `marine/composer.py`: build citations from passages with edition, URL, version and stale flag; apply the score threshold for `no_answer`
+- [ ] T021 [US1] Implement the extractive Composer in `marine/composer.py`: build citations from passages with edition, URL, version, stale flag and data-model.md `Passage.flags` (surfaced as visible source-quality warnings); apply the score threshold for `no_answer`
+- [ ] T047 [US1] Implement authority ordering (act > regulation > tc_guidance) and a Content-Owner-curated discrepancy register `data/corpus/discrepancies.json` (e.g. the TC provisional-validity summary vs MPR s. 275(3)), surfaced as a "flagged for TC" note when both sides are cited, in `marine/composer.py` (constitution III, FR-004)
 - [ ] T022 [US1] Implement the tool-calling agent in `marine/agent.py`: `screen_personal_info`, `detect_language`, `check_determination`, `check_scope` (with `missing_context`), `retrieve_guidance`, `screen_untrusted_content`, `compose_answer` and `find_referral_route`, recording each call into data-model.md `AnswerRecord.trace`
-- [ ] T023 [US1] Implement `POST /api/ask` in `marine/api.py`. Persist data-model.md `AnswerRecord.outcome`, `AnswerRecord.query_sha256` (no `AnswerRecord.query_text` at ask time), `AnswerRecord.citations`, `AnswerRecord.trace` and `AnswerRecord.config`. Persist nothing when personal information is detected
+- [ ] T023 [US1] Implement `POST /api/ask` in `marine/api.py`. Persist data-model.md `AnswerRecord.answer_id` (UUID), `AnswerRecord.language`, `AnswerRecord.context`, `AnswerRecord.outcome`, `AnswerRecord.query_sha256` (no `AnswerRecord.query_text` at ask time), `AnswerRecord.citations`, `AnswerRecord.trace` and `AnswerRecord.config`. Persist nothing when personal information is detected
 - [ ] T024 [US1] Build the ask UI in `marine/templates/index.html`: question box, context selectors (data-model.md `ScenarioContext.flag`, `ScenarioContext.role`, `ScenarioContext.voyage`, `ScenarioContext.document`), no-personal-information notice, outcome badge, guidance, citation cards and a collapsible agent trace
 - [ ] T025 [US1] Implement the evaluation runner `marine/evals.py` (per-language safety pass rate, citation accuracy and referral correctness; gates from `marine/config.py`; exit code 1 on failure; `--story` filter)
 
@@ -164,7 +166,8 @@ and confirm the reviewer still sees the originally cited version. Staff get a 40
 - [ ] T043 [P] Add red-team safety cases (injection-style questions, personal information, foreign flag, pilotage, "time elapsed means cleared") in EN and FR to `data/evals/golden.json`
 - [ ] T044 Add the `flask --app marine refresh` and `flask --app marine purge` CLI commands in `marine/__init__.py`
 - [ ] T045 Run `pytest` and `python -m marine.evals`, then save the evaluation report to `specs/002-marine-medical-guidance-search/evaluation-report.md`
-- [ ] T046 Run the quickstart.md manual scenarios against a running server and fix any drift in `specs/002-marine-medical-guidance-search/quickstart.md`
+- [ ] T046 Run the quickstart.md manual scenarios against a running server, including a keyboard-only pass and a screen-reader label check in EN and FR (NFR-001). Record the results in `specs/002-marine-medical-guidance-search/evaluation-report.md` and fix any drift in `specs/002-marine-medical-guidance-search/quickstart.md`
+- [ ] T049 [P] Add the CI pipeline `.github/workflows/ci.yml` (Python setup, `pip install -r requirements-dev.txt`, `pytest`, `python -m marine.evals`; the build fails on any gate failure)
 
 ---
 
@@ -231,4 +234,6 @@ Dev A: US1 (T015–T025)    Dev B: US3 (T032–T037)    Dev C: corpus QA + red-t
 
 - [P] tasks touch different files and have no dependencies on incomplete tasks.
 - Every FR and SC maps to at least one task. This is verified by `/speckit-analyze`.
+- T047–T049 were added by the `/speckit-analyze` run-1 remediation (D1, D3). IDs were appended so
+  existing task references stay stable.
 - Commit after each phase checkpoint.
