@@ -1,0 +1,198 @@
+openapi: 3.0.3
+info:
+  title: Marine Medical Fitness Guidance Search (demo profile)
+  version: 0.1.0
+  description: >
+    Reference assistance only, never a decision. Roles are supplied with the X-Demo-Role header
+    (staff | content_owner | reviewer); this is a demo-only stand-in for Entra ID app roles.
+servers:
+  - url: http://127.0.0.1:5000
+components:
+  parameters:
+    Role:
+      name: X-Demo-Role
+      in: header
+      required: false
+      schema: { type: string, enum: [staff, content_owner, reviewer], default: staff }
+  schemas:
+    Outcome:
+      type: string
+      enum: [grounded_answer, clarification, referral, no_answer]
+    ScenarioContext:
+      type: object
+      properties:
+        flag: { type: string, enum: [canadian, foreign, unknown] }
+        role: { type: string, enum: [master, other_crew, marine_pilot, unknown] }
+        voyage: { type: string, enum: [domestic, international_stcw, unknown] }
+        document:
+          type: string
+          enum: [clinician_note, medical_exam_report, provisional_certificate,
+                 ministerial_certificate, decision_notice, unknown]
+    AskRequest:
+      type: object
+      required: [question]
+      properties:
+        question: { type: string, maxLength: 1000 }
+        language: { type: string, enum: [en, fr], description: Defaults to auto-detect }
+        context: { $ref: '#/components/schemas/ScenarioContext' }
+        filters:
+          type: object
+          properties:
+            source_keys: { type: array, items: { type: string } }
+            doc_types: { type: array, items: { type: string } }
+            include_not_in_force:
+              type: boolean
+              default: false
+              description: Comparison mode; such passages are labelled and never operative
+    Citation:
+      type: object
+      required: [locator, excerpt, source_title, authority_level, edition, language, url, version_id]
+      properties:
+        locator: { type: string, example: "s. 269(2)" }
+        heading: { type: string, nullable: true }
+        excerpt: { type: string, description: Verbatim source text }
+        source_title: { type: string }
+        source_key: { type: string }
+        authority_level: { type: string, enum: [act, regulation, tc_guidance, international_reference] }
+        edition: { type: string }
+        legal_status: { type: string }
+        language: { type: string, enum: [en, fr] }
+        language_fallback: { type: boolean, description: True if cited in the other official language }
+        url: { type: string }
+        version_id: { type: string }
+        stale: { type: boolean, description: Last refresh of this source failed }
+    TraceStep:
+      type: object
+      properties:
+        tool: { type: string }
+        input: { type: string }
+        output: { type: string }
+        ms: { type: number }
+    AskResponse:
+      type: object
+      required: [answer_id, outcome, language, label, guidance, citations, trace]
+      properties:
+        answer_id: { type: string, nullable: true, description: Null when nothing is stored (personal information detected) }
+        outcome: { $ref: '#/components/schemas/Outcome' }
+        language: { type: string, enum: [en, fr] }
+        label: { type: string, example: "Reference assistance – not a decision" }
+        guidance: { type: array, items: { type: string }, description: Fixed tool-guidance lines (not sources) }
+        missing_context: { type: array, items: { type: string } }
+        citations: { type: array, items: { $ref: '#/components/schemas/Citation' } }
+        referral: { type: array, items: { $ref: '#/components/schemas/Citation' } }
+        trace: { type: array, items: { $ref: '#/components/schemas/TraceStep' } }
+    Feedback:
+      type: object
+      required: [kind]
+      properties:
+        kind: { type: string, enum: [incorrect, outdated, unsupported] }
+        note: { type: string, maxLength: 500 }
+        query_text: { type: string, maxLength: 1000, description: Retained only for flagged answers }
+    SourceUnit:
+      type: object
+      properties:
+        unit_id: { type: string }
+        title: { type: string }
+        authority_level: { type: string }
+        language: { type: string }
+        approved_url: { type: string }
+        current_version: { type: object, nullable: true }
+        pending_versions: { type: array, items: { type: object } }
+        last_success_at: { type: string, nullable: true }
+        last_failure_at: { type: string, nullable: true }
+        last_failure_reason: { type: string, nullable: true }
+        stale: { type: boolean }
+    Error:
+      type: object
+      properties:
+        error: { type: string }
+paths:
+  /healthz:
+    get:
+      responses:
+        '200': { description: OK }
+  /api/ask:
+    post:
+      parameters: [{ $ref: '#/components/parameters/Role' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AskRequest' }
+      responses:
+        '200':
+          description: Exactly one outcome
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AskResponse' }
+        '400': { description: Invalid request, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /api/answers/{answer_id}/feedback:
+    post:
+      parameters:
+        - { $ref: '#/components/parameters/Role' }
+        - { name: answer_id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Feedback' }
+      responses:
+        '201': { description: Feedback recorded }
+        '400': { description: Invalid, or contains personal information }
+        '404': { description: Unknown answer }
+  /api/review/flags:
+    get:
+      parameters: [{ $ref: '#/components/parameters/Role' }]
+      responses:
+        '200': { description: Flagged answers (reviewer only) }
+        '403': { description: Not a reviewer }
+  /api/review/answers/{answer_id}:
+    get:
+      parameters:
+        - { $ref: '#/components/parameters/Role' }
+        - { name: answer_id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Answer record, feedback, cited versions (including retired) and config }
+        '403': { description: Not a reviewer }
+        '404': { description: Unknown answer }
+  /api/sources:
+    get:
+      parameters: [{ $ref: '#/components/parameters/Role' }]
+      responses:
+        '200':
+          description: Source units with version and refresh health
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/SourceUnit' } }
+  /api/sources/refresh:
+    post:
+      parameters: [{ $ref: '#/components/parameters/Role' }]
+      responses:
+        '200': { description: Per-unit refresh results }
+        '403': { description: Not a content owner }
+  /api/sources/versions/{version_id}/approve:
+    post:
+      parameters:
+        - { $ref: '#/components/parameters/Role' }
+        - { name: version_id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Approved; previous approved version retired }
+        '403': { description: Not a content owner }
+        '409': { description: Version is not pending }
+  /api/sources/versions/{version_id}/reject:
+    post:
+      parameters:
+        - { $ref: '#/components/parameters/Role' }
+        - { name: version_id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Rejected (retired without use) }
+        '403': { description: Not a content owner }
+        '409': { description: Version is not pending }
+  /api/sources/{unit_id}/retire:
+    post:
+      parameters:
+        - { $ref: '#/components/parameters/Role' }
+        - { name: unit_id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Current version retired; unit no longer cited }
+        '403': { description: Not a content owner }
