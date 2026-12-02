@@ -1,0 +1,365 @@
+{
+ "unit_id": "mpr:en",
+ "source_key": "mpr",
+ "language": "en",
+ "title": "TEST FIXTURE – proposed amendment (not in force) – Marine Personnel Regulations (SOR/2007-115)",
+ "edition": "TEST FIXTURE – proposed, not in force",
+ "effective_from": "2024-01-01",
+ "legal_status": "not_in_force",
+ "approved_url": "https://laws-lois.justice.gc.ca/eng/XML/SOR-2007-115.xml",
+ "retrieved_on": "2026-12-02",
+ "content_sha256": "5ab9ffe104756f6a869c84c64db1b7a510495909662f5502f39c2fb7ba8afb18",
+ "passages": [
+  {
+   "locator": "s. 200(7)",
+   "ref": "200(7)",
+   "heading": "Application",
+   "text": "(7) Division 8 applies in respect of seafarers who are or who seek to be members of the complement of a Canadian vessel and who (a) are or would be required by this Part to hold a certificate issued under (i) Part 1, except under section 138, 143, 151 or 174 or, in the case of a vessel that is not a passenger-carrying vessel, section 131, or (ii) the Canada Shipping Act; (b) are or would be employed by the authorized representative to work on board a vessel of at least 200 gross tonnage, other than a fishing vessel, that is (i) engaged in a commercial operation, and (ii) engaged on an unlimited voyage or a near coastal voyage, Class 1; (c) are or would be employed by the authorized representative to work on board a vessel, other than a fishing vessel, that is engaged on an international voyage other than an inland voyage; or (d) if an application has been made under section 334 or 335 in respect of a fishing vessel, is or would be employed by the authorized representative to work on board a fishing vessel that is (i) engaged in a commercial operation and on an unlimited voyage or a near coastal voyage, Class 1, or (ii) engaged on an international voyage.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-200.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 268",
+   "ref": "268",
+   "heading": "Designation of Marine Medical Examiners",
+   "text": "For the purposes of this Division, the Minister shall designate, as a marine medical examiner, a physician who applies for that designation and who meets the requirements of Chapter VI of the International Labour Organization and World Health Organization publication entitled Guidelines for Conducting Pre-sea and Periodic Medical Fitness Examination for Seafarers.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-268.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 269(1)",
+   "ref": "269(1)",
+   "heading": "Employment of Seafarers",
+   "text": "(1) No person shall employ as a seafarer a person to whom this Division applies unless the person produces a medical certificate issued by the Minister under section 278 or a provisional medical certificate issued under section 275.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-269.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 269(2)",
+   "ref": "269(2)",
+   "heading": "Employment of Seafarers",
+   "text": "(2) The documents referred to in subsection (1) shall attest to the seafarer’s ability to (a) perform the duties for which they are to be employed; and (b) complete the voyages to be engaged on by the vessel on board which they are to be employed.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-269.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 269(3)",
+   "ref": "269(3)",
+   "heading": "Employment of Seafarers",
+   "text": "(3) No person to whom this Division applies shall accept employment as a seafarer unless they hold a document referred to in subsection (1) that applies to their situation and that attests to the seafarer possessing the abilities referred to in subsection (2).",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-269.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 270(1)",
+   "ref": "270(1)",
+   "heading": "Medical Fitness",
+   "text": "(1) Subject to subsections (2) to (4), if a marine medical examiner, physician or registered nurse who, in conformity with section 272, conducts a medical examination of a seafarer, considers that the seafarer is fit for sea service, taking into account the medical standards set out in the International Labour Organization and World Health Organization publication entitled Guidelines for Conducting Pre-sea and Periodic Medical Fitness Examination for Seafarers, as well as the following medical standards, they shall issue to the seafarer a provisional medical certificate issued under section 275 declaring the seafarer fit for sea service, with or without limitations as they deem appropriate: (a) adequate muscle strength to lift and carry a weight of 22 kg; (b) the physical capacity to wear breathing apparatus and the seafarer’s personal life-saving equipment while climbing ladders; (c) the agility and strength to carry out the duties that may be assigned to them regarding fire fighting and vessel abandonment in an emergency; and (d) the physical and mental fitness to meet the occupational and operational requirements of the position that they occupy or seek to occupy.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-270.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 270(2)",
+   "ref": "270(2)",
+   "heading": "Medical Fitness",
+   "text": "(2) The medical standards for vision and hearing do not apply to an engineer who held an Engineer certificate before July 30, 2002 if they began acquiring the amount of sea service required to obtain that certificate before July 30, 1997 and if (a) they have obtained or are in the process of obtaining a higher ranking Engineer certificate; (b) they have exchanged, after July 30, 2002, a certificate issued before that date; or (c) they have obtained a continued proficiency certificate after July 30, 1997 but before the coming into force of this section.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-270.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 270(3)",
+   "ref": "270(3)",
+   "heading": "Medical Fitness",
+   "text": "(3) The medical standards for colour vision do not apply to a seafarer who (a) is not required under these Regulations to hold a certificate of competency to perform their duties on board a vessel; or (b) is required to hold one of the following certificates to perform their duties on board a vessel: (i) Engine-room Rating, (ii) Ship’s Cook, (iii) Proficiency in Fast Rescue Boats, (iv) Proficiency in Survival Craft and Rescue Boats Other Than Fast Rescue Boats, (v) Restricted Proficiency in Survival Craft and Rescue Boats Other Than Fast Rescue Boats, (vi) Oil and Chemical Tanker Familiarization, (vii) Liquefied Gas Tanker Familiarization, (viii) Passenger Safety Management, (ix) Specialized Passenger Safety Management (Ro-Ro Vessels), or (x) Compass Adjuster.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-270.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 270(4)",
+   "ref": "270(4)",
+   "heading": "Medical Fitness",
+   "text": "(4) A seafarer is not required to meet the medical standards for visual acuity in each eye if they meet those standards when both eyes are tested together and if they (a) are not required to hold a certificate to perform their duties on board a vessel under these Regulations and started to acquire sea service before July 30, 1997; or (b) held a certificate on July 30, 1997, and had begun to acquire the qualifying service for it before June 1, 1973, even if the certificate was exchanged or endorsed after July 29, 1997.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-270.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 271",
+   "ref": "271",
+   "heading": "Application for Examination",
+   "text": "An applicant for a medical examination under this Division shall make an application to the marine medical examiner, physician or registered nurse referred to in section 272 in the form established by the Minister.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-271.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 272(1)",
+   "ref": "272(1)",
+   "heading": "Capacity to Conduct Medical Examination",
+   "text": "(1) Subject to subsection (2), only a marine medical examiner may conduct a medical examination of and issue a provisional medical certificate to a seafarer to whom this Division applies under subsection 200(7).",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-272.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 272(2)",
+   "ref": "272(2)",
+   "heading": "Capacity to Conduct Medical Examination",
+   "text": "(2) Any physician or registered nurse may conduct a medical examination and issue a provisional medical certificate to a seafarer if there is no marine medical examiner within 200 km of (a) the area of operation in Canadian waters of the vessel on board which the seafarer is employed or seeks to be employed; or (b) the seafarer’s place of residence.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-272.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 273",
+   "ref": "273",
+   "heading": "Medical Examination",
+   "text": "A marine medical examiner, physician or registered nurse conducting a medical examination under this Division shall ensure that the seafarer is assessed in accordance with the requirements set out in section 270.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-273.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 274",
+   "ref": "274",
+   "heading": "Aids to Vision and Hearing",
+   "text": "A seafarer who is required to use an aid to vision or hearing to meet the requirements set out in section 270 shall (a) in every case, use the aid to perform their duties on board a vessel; (b) in the case of an aid to vision, possess at least two of them; and (c) in the case of an aid to hearing, possess replacement batteries for it.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-274.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 275(1)",
+   "ref": "275(1)",
+   "heading": "Provisional Medical Certificates",
+   "text": "(1) After completing the medical examination of a seafarer under this Division, a marine medical examiner, physician or registered nurse shall (a) provide to the Minister (i) except in the case set out in paragraph (c), a copy of the provisional medical certificate that, subject to section 276, is in the form established by the Minister, (ii) the original copy of the completed medical examination report form, and (iii) any other relevant medical report; (b) except in the case set out in paragraph (c), issue a provisional medical certificate to the seafarer; and (c) in the case where the seafarer is considered unfit for sea service, provide a provisional letter, addressed to the seafarer and the Minister and signed by the marine medical examiner, physician or registered nurse, as the case may be, attesting to their refusal to issue a provisional medical certificate and giving the reasons for determining that the seafarer is unfit for sea service.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-275.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 275(2)",
+   "ref": "275(2)",
+   "heading": "Provisional Medical Certificates",
+   "text": "(2) The marine medical examiner, physician or registered nurse, as the case may be, shall (a) except in the case set out in paragraph (1)(c), set out in the provisional medical certificate their assessment of the seafarer’s suitability as (i) fit for sea service without limitations, or (ii) fit for sea service with limitations, as specified in the certificate; and (b) if they issue a provisional medical certificate but remain uncertain as to the seafarer’s medical fitness, request that the Minister take one or more of the actions set out in paragraphs 278(2)(a) to (c) and issue a decision referred to in subsection 278(4).",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-275.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 275(3)",
+   "ref": "275(3)",
+   "heading": "Provisional Medical Certificates",
+   "text": "(3) The validity period of a provisional medical certificate ends on the earliest of (a) the date of issuance of a medical certificate by the Minister or the date of a letter from the Minister declaring the Minister’s refusal to issue a medical certificate, (b) 6 months after the date of issuance of the provisional medical certificate if the certificate is not renewed, and (c) 1 year after the date of issuance of the provisional medical certificate if the certificate is renewed.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-275.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 275(4)",
+   "ref": "275(4)",
+   "heading": "Provisional Medical Certificates",
+   "text": "(4) The provisional medical certificate referred to in subparagraph (2)(a)(ii) shall be accompanied by a supporting letter, addressed to the seafarer and the Minister and signed by the marine medical examiner, physician or registered nurse, as the case may be, giving the reasons for determining that the seafarer is fit for sea service with limitations.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-275.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 276",
+   "ref": "276",
+   "heading": "Provisional Medical Certificates",
+   "text": "For the purposes of this Division, the Minister may accept a provisional medical certificate with respect to a seafarer provided to the Minister by a marine industry association following a medical examination performed, at the request of the association, by a marine medical examiner, despite the fact that the certificate is not in the form established by the Minister, but only if it meets the requirements of section 275.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-276.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 277(1)",
+   "ref": "277(1)",
+   "heading": "Contestation of the Results of a Medical Examination",
+   "text": "(1) The following persons may submit a memorandum to the Minister contesting a provisional medical certificate or a provisional letter of refusal to issue a provisional medical certificate with respect to a seafarer: (a) the seafarer’s employer; (b) the seafarer’s prospective employer; and (c) the seafarer if they have been declared (i) unfit for sea service and have been refused a medical certificate, or (ii) fit for sea service with limitations.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-277.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 277(2)",
+   "ref": "277(2)",
+   "heading": "Contestation of the Results of a Medical Examination",
+   "text": "(2) If the provisional medical certificate declaring the holder to be fit for sea service or fit for sea service with limitations remains in force, a seafarer’s employer or prospective employer who, taking into account the occupational and operational requirements of the position that the seafarer occupies or seeks to occupy, has grounds to believe that the seafarer’s state of health might constitute a risk to the safety of the vessel on board which they occupy or seek to occupy a position or to the safety of other persons on board, may submit a memorandum to the Minister requesting that the Minister take at least one of the actions set out in subsection 278(2).",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-277.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 278(1)",
+   "ref": "278(1)",
+   "heading": "Issuance of a Medical Certificate or Letter of Refusal to Issue One",
+   "text": "(1) A seafarer who has received a provisional medical certificate declaring them fit for sea service with limitations or a provisional letter of refusal to issue a provisional medical certificate, may, within 45 days after receiving the document, request from the Minister a reconsideration of that decision. [TEST FIXTURE – proposed wording, not in force.]",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-278.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 278(2)",
+   "ref": "278(2)",
+   "heading": "Issuance of a Medical Certificate or Letter of Refusal to Issue One",
+   "text": "(2) On receiving a request under subsection (1), the Minister shall take at least one of the following actions: (a) direct that further medical examinations or tests be carried out and, if the Minister wishes, stipulate the nature of the examinations or tests required and the persons or organizations to carry them out; (b) consult any expert on the medical fitness of the seafarer or the occupational and operational requirements of the position that the seafarer occupies or could occupy if the seafarer had the required medical certificate; and (c) name a medical reconsideration committee that will function in accordance with the procedures set out in section 279 and that will be responsible for giving the Minister its recommendations concerning a provisional medical certificate or a provisional letter of refusal to issue a provisional medical certificate, a copy of which was sent under section 275 or 276, which committee shall be comprised of the following persons acting as referees: (i) a physician who is independent of the shipowner and any organization of shipowners or seafarers, (ii) a marine occupational expert who is independent of the shipowner and any organization of shipowners or seafarers and who holds a certificate of competency valid under these Regulations that would permit the expert to evaluate the occupational and operational requirements of the position that the seafarer occupies or seeks to occupy, and (iii) a member of the marine industry who is acceptable to the seafarer.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-278.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 278(3)",
+   "ref": "278(3)",
+   "heading": "Issuance of a Medical Certificate or Letter of Refusal to Issue One",
+   "text": "(3) If the Minister receives a copy of a provisional medical certificate issued under section 275 or 276, a provisional letter of refusal to issue a provisional medical certificate or a memorandum submitted under section 277 and has reason to believe, taking into account the criteria set out in subsection (5), that the provisional medical certificate or the provisional letter of refusal to issue one is incomplete or erroneous, the Minister may take any of the actions set out in paragraphs (2)(a) to (c).",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-278.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 278(4)",
+   "ref": "278(4)",
+   "heading": "Issuance of a Medical Certificate or Letter of Refusal to Issue One",
+   "text": "(4) After having taken into consideration the provisional medical certificate or the provisional letter of refusal to issue a provisional medical certificate, the health of the seafarer to whom it was issued, any memorandum submitted under section 277 and any recommendation made by the persons referred to in paragraphs (2)(a) to (c), the Minister shall reconsider that certificate or letter in accordance with the criteria set out in subsection (5) and (a) issue a Canadian maritime document in the form of a medical certificate declaring the seafarer, taking into account the specific requirements of subsection 270(1), as (i) fit for sea service without limitations, (ii) fit for sea service with limitations, as specified in the certificate; or (b) issue, sign and cause to be filed, a letter of refusal to issue a medical certificate, giving the reasons for determining that the seafarer is unfit for sea service and refusing to issue that Canadian maritime document.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-278.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 278(5)",
+   "ref": "278(5)",
+   "heading": "Issuance of a Medical Certificate or Letter of Refusal to Issue One",
+   "text": "(5) The Minister’s decision with regard to any medical certificate shall be based on the following criteria: (a) the occupational and operational requirements of the position that the seafarer occupies or seeks to occupy; (b) the level of risk involved in the position referred to in paragraph (a) with regard to (i) the seafarer, (ii) other seafarers and, if applicable, the passengers on board the vessel on which the position exists, (iii) the vessel on board which the position exists, and (iv) the health and safety of the general public; and (c) any relevant consideration linked to human rights as set out in the Canadian Charter of Rights and Freedoms and the Canadian Bill of Rights.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-278.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 278(6)",
+   "ref": "278(6)",
+   "heading": "Issuance of a Medical Certificate or Letter of Refusal to Issue One",
+   "text": "(6) A medical certificate referred to in subparagraph (4)(a)(ii) shall be accompanied by a supporting letter, signed and placed on file, giving the reasons for determining that the seafarer is fit for sea service with limitations.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-278.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 279(1)",
+   "ref": "279(1)",
+   "heading": "Medical Reconsideration Procedure for a Provisional Medical Certificate",
+   "text": "(1) The Chairperson of the medical reconsideration committee is the marine occupational expert, and all decisions of the committee are by a simple majority.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-279.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 279(2)",
+   "ref": "279(2)",
+   "heading": "Medical Reconsideration Procedure for a Provisional Medical Certificate",
+   "text": "(2) After reconsidering the provisional medical certificate or the letter of refusal to issue one and the state of health of the seafarer to whom a certificate or letter was issued, the medical reconsideration committee may direct that further medical examinations or tests be carried out and may stipulate the nature of the examinations or tests and the persons or organizations to carry them out.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-279.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 279(3)",
+   "ref": "279(3)",
+   "heading": "Medical Reconsideration Procedure for a Provisional Medical Certificate",
+   "text": "(3) The medical reconsideration committee shall recommend to the Minister whether the Minister should issue, with regard to the seafarer, a medical certificate or a letter of refusal to issue a medical certificate.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-279.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 279(4)",
+   "ref": "279(4)",
+   "heading": "Medical Reconsideration Procedure for a Provisional Medical Certificate",
+   "text": "(4) The medical reconsideration committee shall base its recommendations on the following criteria: (a) the occupational and operational requirements of the position that the seafarer occupies or seeks to occupy; (b) the level of risk involved in the position referred to in paragraph (a) with regard to (i) the seafarer, (ii) other seafarers and, if applicable, the passengers on board the vessel on which the position exists, (iii) the vessel on board which the position exists, and (iv) the health and safety of the general public; and (c) any relevant consideration linked to human rights as set out in the Canadian Charter of Rights and Freedoms and the Canadian Bill of Rights.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-279.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 280(1)",
+   "ref": "280(1)",
+   "heading": "Contestation of the Results of a Medical Certificate with Limitations",
+   "text": "(1) The Transportation Appeal Tribunal of Canada has jurisdiction over reviews and appeals with regard to any medical certificate declaring the seafarer fit for sea service with limitations.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-280.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 280(2)",
+   "ref": "280(2)",
+   "heading": "Contestation of the Results of a Medical Certificate with Limitations",
+   "text": "(2) A seafarer who is issued a medical certificate declaring them fit for sea service with limitations under subparagraph 278(4)(a)(ii) may request a review of that certificate by the Tribunal.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-280.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 280(3)",
+   "ref": "280(3)",
+   "heading": "Contestation of the Results of a Medical Certificate with Limitations",
+   "text": "(3) The review procedure set out in subsections 16.1(2) to (5) of the Act applies to a review of a medical certificate declaring a seafarer fit for sea service with limitations.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-280.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 280(4)",
+   "ref": "280(4)",
+   "heading": "Contestation of the Results of a Medical Certificate with Limitations",
+   "text": "(4) A seafarer may appeal to the Tribunal a determination made under paragraph 16.1(5)(b) of the Act.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-280.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 280(5)",
+   "ref": "280(5)",
+   "heading": "Contestation of the Results of a Medical Certificate with Limitations",
+   "text": "(5) The appeal procedure set out in section 20.5 of the Act applies to an appeal by a seafarer of a decision made under subsection 16.1(5) of the Act.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-280.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 281(1)",
+   "ref": "281(1)",
+   "heading": "Medical Examination Costs",
+   "text": "(1) Subject to subsections (2) and (3) and any applicable collective bargaining agreement, a seafarer who has applied for a medical examination under section 271 shall bear the costs of any medical examination or test undergone that results in their receiving one of the following documents: (a) a provisional medical certificate; (b) a medical certificate; (c) a provisional letter of refusal to issue a provisional medical certificate; or (d) a letter of refusal to issue a medical certificate.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-281.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 281(2)",
+   "ref": "281(2)",
+   "heading": "Medical Examination Costs",
+   "text": "(2) An employer or prospective employer who submits a memorandum under section 277 shall assume any related costs.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-281.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 281(3)",
+   "ref": "281(3)",
+   "heading": "Medical Examination Costs",
+   "text": "(3) If the Minister has received a copy of a provisional medical certificate issued under section 275 or 276 or a provisional letter of refusal to issue a provisional medical certificate and has taken any of the actions set out in paragraphs 278(2)(b) and (c), the Minister shall assume any related costs.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2007-115/section-281.html",
+   "flags": []
+  }
+ ]
+}

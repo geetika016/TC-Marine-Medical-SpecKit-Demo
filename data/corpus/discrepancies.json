@@ -1,0 +1,16 @@
+{
+  "$comment": "Content-Owner-curated register of known differences between TC summaries and controlling provisions (constitution III, FR-004, T047). Entries must be verified by a content owner; notes never restate law, they point to the controlling provision.",
+  "discrepancies": [
+    {
+      "id": "D-001",
+      "status": "flagged_for_tc",
+      "source": "spec.md Edge Cases (Currency): the ordinary provisional validity description is not the whole rule in s. 275(3)",
+      "summary": {"source_key": "tc-mmc-howto", "ref": "toc3-1"},
+      "controlling": {"source_key": "mpr", "ref": "275(3)"},
+      "note": {
+        "en": "The TC page section on provisional certificates does not set out the full validity rule. MPR s. 275(3) is the controlling provision. Flagged for TC review.",
+        "fr": "La section de la page de TC sur les certificats provisoires n'énonce pas la règle complète de validité. L'article 275(3) du RPM est la disposition qui prévaut. Signalé pour examen par TC."
+      }
+    }
+  ]
+}

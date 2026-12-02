@@ -1,0 +1,293 @@
+{
+ "unit_id": "csa-2001:en",
+ "source_key": "csa-2001",
+ "language": "en",
+ "title": "Canada Shipping Act, 2001 (S.C. 2001, c. 26)",
+ "edition": "Current to 2023-06-28",
+ "effective_from": null,
+ "legal_status": "in_force",
+ "approved_url": "https://laws-lois.justice.gc.ca/eng/XML/C-10.15.xml",
+ "retrieved_on": "2026-12-02",
+ "content_sha256": "31820ca2e7500a7da0b7547bf0509797c0b99836eb08b34bb0af49083bf3038b",
+ "passages": [
+  {
+   "locator": "s. 16(1)",
+   "ref": "16(1)",
+   "heading": "Application",
+   "text": "(1) An application for a Canadian maritime document must be made in the form and manner, include the information and be accompanied by the documents specified by the Minister of Transport.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-16.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 16(2)",
+   "ref": "16(2)",
+   "heading": "Further evidence",
+   "text": "(2) In addition to the specified information or documents, the Minister of Transport may (a) require that an applicant provide evidence, including declarations, that the Minister considers necessary to establish that the requirements for the issuance of the document have been met; (b) if the Canadian maritime document is in respect of a person, (i) set an examination that the person must undergo, and (ii) administer the examination; and (c) if the document is in respect of a vessel, require that the vessel or its machinery or equipment undergo any inspections that the Minister considers necessary to establish that the requirements for the issuance of the document have been met.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-16.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 16(3)",
+   "ref": "16(3)",
+   "heading": "Cheating",
+   "text": "(3) No person shall cheat on an examination referred to in paragraph (2)(b).",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-16.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 16(4)",
+   "ref": "16(4)",
+   "heading": "Refusal to issue",
+   "text": "(4) The Minister of Transport may refuse to issue a Canadian maritime document if (a) the applicant has not met the requirements for the issuance of the document; (b) the applicant has acted fraudulently or improperly or has misrepresented a material fact; (c) the Minister is of the opinion that the public interest and, in particular, the record of the applicant or of a principal of the applicant warrant it; (d) the applicant has not paid a fee for services related to the document or has not paid a fine or penalty imposed on them under this Act; or (e) in the case of a Canadian maritime document applied for under Part 3 (Personnel) by a master or crew member, (i) the master or crew member was on board a vessel that contravened any of sections 5.3 to 5.5 of the Coastal Fisheries Protection Act and knew, when the contravention occurred, that the vessel was committing the contravention, or (ii) the master or crew member has been found guilty of an offence related to their duties on a vessel or has committed a violation in respect of which a notice of violation was issued under paragraph 229(1)(b).",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-16.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 16(5)",
+   "ref": "16(5)",
+   "heading": "Notice after refusal to issue",
+   "text": "(5) The Minister of Transport must, immediately after refusing to issue a Canadian maritime document, give the applicant a notice (a) confirming the refusal and providing all relevant information concerning the grounds on which the Minister has refused to issue the document; and (b) indicating, in the case of a refusal to issue a document under Part 3 (Personnel) on the grounds set out in paragraph (4)(a), (b), (c) or (e), the address at which, and the date, being thirty days after the notice is given, on or before which, the applicant may file a request for a review of the Minister’s decision.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-16.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 16(6)",
+   "ref": "16(6)",
+   "heading": "Application",
+   "text": "(6) [Repealed, 2001, c. 29, s. 72]",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-16.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 16.1(1)",
+   "ref": "16.1(1)",
+   "heading": "Request for review",
+   "text": "(1) An applicant who receives a notice under subsection 16(5) may, on or before the date specified in the notice or within any further time that the Tribunal on application allows, file a written request for a review of the decision if (a) the request is in respect of a Canadian maritime document that is issued under Part 3 (Personnel); and (b) the grounds for refusing to issue the document are set out in paragraph 16(4)(a), (b), (c) or (e).",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-16.1.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 16.1(2)",
+   "ref": "16.1(2)",
+   "heading": "Time and place for review",
+   "text": "(2) On receipt of a request filed under subsection (1), the Tribunal must appoint a time and place for the review and must notify the Minister of Transport and the applicant of the time and place in writing.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-16.1.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 16.1(3)",
+   "ref": "16.1(3)",
+   "heading": "Review procedure",
+   "text": "(3) The member of the Tribunal assigned to conduct the review must provide the Minister of Transport and the applicant with an opportunity consistent with procedural fairness and natural justice to present evidence and make representations.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-16.1.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 16.1(4)",
+   "ref": "16.1(4)",
+   "heading": "Person not compelled to testify",
+   "text": "(4) In a review of a decision made under subparagraph 16(4)(e)(ii) on the ground that an applicant has committed a violation in respect of which a notice of violation has been issued to the applicant, the applicant is not required, and must not be compelled, to give any evidence or testimony in the matter before the matter that gave rise to the issue of the notice has been disposed of in accordance with sections 232 to 232.2.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-16.1.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 16.1(5)",
+   "ref": "16.1(5)",
+   "heading": "Determination",
+   "text": "(5) The member may (a) in the case of a decision made under paragraph 16(4)(e), confirm the decision or substitute his or her own determination; or (b) in any other case, confirm the decision or refer the matter back to the Minister of Transport for reconsideration.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-16.1.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20(1)",
+   "ref": "20(1)",
+   "heading": "Suspension, cancellation and refusal to renew",
+   "text": "(1) Subject to section 20.1, the Minister of Transport may suspend, cancel or refuse to renew a Canadian maritime document if the Minister is satisfied that (a) the requirements for the issuance of the document are no longer met; (b) a term or condition attached to the document has been contravened; (c) the document was obtained by any fraudulent or improper means or a misrepresentation of any material fact; (d) the holder of the document has not paid a fine or penalty imposed on them under this Act; (e) the holder of the document has contravened a provision of this Act or the regulations that the Minister is responsible for administering; (f) in the case of a Canadian maritime document issued under Part 3 (Personnel) to a master or crew member, (i) the master or crew member is incompetent or has committed an act of misconduct, (ii) the master or crew member was on board a vessel that contravened any of sections 5.3 to 5.5 of the Coastal Fisheries Protection Act and knew, when the contravention occurred, that the vessel was committing the contravention, or (iii) the master or crew member has been found guilty of an offence related to their duties on a vessel; or (g) in the case of a refusal to renew, (i) the applicant has not paid a fee for services related to the document, or (ii) the Minister is of the opinion that the public interest and, in particular, the record of the applicant or of a principal of the applicant warrant it.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20(2)",
+   "ref": "20(2)",
+   "heading": "Return of document",
+   "text": "(2) If a Canadian maritime document is suspended or cancelled, the person who held it shall return it on demand to the Minister of Transport.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.1",
+   "ref": "20.1",
+   "heading": "Notice before suspension or cancellation",
+   "text": "The Minister of Transport must, before suspending or cancelling a Canadian maritime document issued under Part 3 (Personnel), give the holder 30 days notice of the proposed suspension or cancellation. The notice must (a) provide the holder with all relevant information concerning the grounds on which the Minister proposes to suspend or cancel the document; and (b) indicate, in the case of a proposed suspension or cancellation of a document on the grounds referred to in paragraph 20(1)(a), (b), (c), (e) or (f) or subparagraph 20(1)(g)(ii), the address at which, and the date, being 30 days after the notice is given, on or before which, the applicant may file a request for a review of the Minister’s decision.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.1.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.2(1)",
+   "ref": "20.2(1)",
+   "heading": "Exception",
+   "text": "(1) The Minister of Transport may suspend or cancel a Canadian maritime document issued under Part 3 (Personnel) without complying with section 20.1 if, on ex parte application by the Minister, the Tribunal determines that compliance with that section is not in the interest of public safety.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.2.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.2(2)",
+   "ref": "20.2(2)",
+   "heading": "Decision within 24 hours",
+   "text": "(2) An application by the Minister of Transport under subsection (1) must be heard by a member of the Tribunal, sitting alone, whose determination shall be made within 24 hours after the application is filed with the Tribunal.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.2.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.2(3)",
+   "ref": "20.2(3)",
+   "heading": "Appeal",
+   "text": "(3) The Minister of Transport may, within 24 hours after the determination, appeal the determination to the Tribunal.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.2.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.2(4)",
+   "ref": "20.2(4)",
+   "heading": "Decision within 48 hours",
+   "text": "(4) The appeal panel of the Tribunal assigned to hear the appeal shall make a decision within 48 hours after the appeal is filed with the Tribunal.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.2.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.3",
+   "ref": "20.3",
+   "heading": "Notice after suspension, cancellation or refusal to renew",
+   "text": "Except where notice of a proposed suspension or cancellation of a Canadian maritime document is given under section 20.1, the Minister of Transport must, immediately after suspending, cancelling or refusing to renew a Canadian maritime document, give the holder a notice that (a) confirms the suspension, cancellation or refusal and provides all relevant information concerning the grounds on which the Minister suspended, cancelled or refused to renew the document; and (b) indicates, in the case of the suspension or cancellation of, or the refusal to renew, a document on the grounds referred to in paragraph 20(1)(a), (b), (c), (e) or (f) or subparagraph 20(1)(g)(ii), the address at which, and the date, being 30 days after the notice is given, on or before which, the applicant may file a request for a review of the Minister’s decision.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.3.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.4(1)",
+   "ref": "20.4(1)",
+   "heading": "Request for review",
+   "text": "(1) Subject to subsection (2), the holder of a Canadian maritime document that is referred to in a notice under section 20.1 or 20.3 may, within the time specified in the notice or any further time that the Tribunal on application allows, file a written request for a review of the decision referred to in the notice.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.4.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.4(2)",
+   "ref": "20.4(2)",
+   "heading": "Exception",
+   "text": "(2) A request for a review must not be filed with, or accepted by, the Tribunal if the grounds for suspending, cancelling or refusing to renew the document are set out in paragraph 20(1)(d) or subparagraph 20(1)(g)(i).",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.4.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.4(3)",
+   "ref": "20.4(3)",
+   "heading": "Effect of request",
+   "text": "(3) The filing of a request for a review in respect of a notice under section 20.1 operates as a stay of the proposed suspension or cancellation until the matter is finally disposed of in accordance with this section or section 20.5.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.4.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.4(4)",
+   "ref": "20.4(4)",
+   "heading": "Time and place for review",
+   "text": "(4) On receipt of a request filed under subsection (1), the Tribunal must appoint a time and place for the review and must notify the Minister of Transport and the holder of the time and place in writing.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.4.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.4(5)",
+   "ref": "20.4(5)",
+   "heading": "Review procedure",
+   "text": "(5) The member of the Tribunal assigned to conduct the review must provide the Minister of Transport and the holder with an opportunity consistent with procedural fairness and natural justice to present evidence and make representations.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.4.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.4(6)",
+   "ref": "20.4(6)",
+   "heading": "Person not compelled to testify",
+   "text": "(6) In a review of a decision made under paragraph 20(1)(e), the holder is not required, and must not be compelled, to give any evidence or testimony in the matter.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.4.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 20.4(7)",
+   "ref": "20.4(7)",
+   "heading": "Determination",
+   "text": "(7) The member may (a) in the case of a decision made under paragraph 20(1)(e) or subparagraph 20(1)(f)(ii) or (iii), confirm the Minister of Transport’s decision or substitute his or her own determination; and (b) in any other case, confirm the Minister of Transport’s decision or refer the matter back to the Minister for reconsideration.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-20.4.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 90(1)",
+   "ref": "90(1)",
+   "heading": "Minister to be provided with information",
+   "text": "(1) If a physician or an optometrist believes on reasonable grounds that the holder of a certificate issued under this Part has a medical or optometric condition that is likely to constitute a hazard to maritime safety, the physician or optometrist shall inform the Minister without delay of that opinion and the reasons for it.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-90.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 90(2)",
+   "ref": "90(2)",
+   "heading": "Patient to advise",
+   "text": "(2) The holder of a certificate issued under this Part in respect of which standards of medical or optometric fitness are required shall, before being examined by a physician or an optometrist, advise the physician or optometrist that they hold the certificate.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-90.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 90(3)",
+   "ref": "90(3)",
+   "heading": "Use by Minister",
+   "text": "(3) The Minister may use any information provided under subsection (1) for the purpose of determining whether the holder of a certificate meets the requirements in respect of that certificate.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-90.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 90(4)",
+   "ref": "90(4)",
+   "heading": "No proceedings shall lie",
+   "text": "(4) No legal, disciplinary or other proceedings lie against a physician or optometrist for anything they do in good faith in compliance with this section.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-90.html",
+   "flags": []
+  },
+  {
+   "locator": "s. 90(5)",
+   "ref": "90(5)",
+   "heading": "Deemed consent",
+   "text": "(5) The holder of a certificate is deemed, for the purposes of this section, to have consented to the Minister being informed under subsection (1) in the circumstances referred to in that subsection.",
+   "page": null,
+   "anchor_url": "https://laws-lois.justice.gc.ca/eng/acts/C-10.15/section-90.html",
+   "flags": []
+  }
+ ]
+}
