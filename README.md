@@ -13,6 +13,20 @@ sends questions about an individual to the right human authority.
 > fabricated test scenarios only. The requirements are a *discovery draft*, not approved TC
 > requirements.
 
+## The big picture: four acts
+
+| Act | What happens | Start here |
+|-----|--------------|-----------|
+| **1. Existing code → specs** | **SpecSuite** reverse-engineered the existing MAAT app into a spec, a product backlog (MAAT-01…10) and human review notes, with reproducible run receipts | [SpecSuite artifacts (MAAT fork)](https://github.com/ParthVyas2912/ESDC-MAAT-Demo/tree/specsuite/specs-pm-2026-12-01/docs/specsuite) |
+| **2. Carry the lessons over** | MAAT's backlog gates, review lessons and architecture shaped the Marine constitution. The Marine **requirements** come from the use-case PDF. | [docs/maat-to-marine-lineage.md](docs/maat-to-marine-lineage.md) |
+| **3. Spec → app** | **Spec Kit** took the PDF to a working, tested, bilingual agentic Flask app, one commit per step | [Journey table below](#the-journey-use-case--spec--code--agent) |
+| **4. Prove it** | Tests, bilingual evaluation gates, an AI security review and a CVE scan. The MAAT-03 lesson caught a real issue (SEC-01). | [SECURITY-REVIEW.md](SECURITY-REVIEW.md), [evaluation-report.md](specs/002-marine-medical-guidance-search/evaluation-report.md) |
+
+**Presenting?** Open [docs/journey.html](docs/journey.html) in a browser. It shows every step with
+its exact trigger (command or prompt), input, output and links. Use
+[docs/DEMO-RUNBOOK.md](docs/DEMO-RUNBOOK.md) for the 30–45 minute script.
+GitHub shows `.html` files as source, so download it or open it from a local clone.
+
 ---
 
 ## The journey: use case → spec → code → agent
@@ -32,6 +46,7 @@ can be replayed in order.
 | 7 | Analyze | `/speckit-analyze` | [run 1](specs/002-marine-medical-guidance-search/analysis/analyze-run1.md): **3 critical gaps found** → tasks fixed → [run 2](specs/002-marine-medical-guidance-search/analysis/analyze-run2.md): clean, 100% coverage | `ff4d712` |
 | 8 | Implement | `/speckit-implement` | `marine/`, `tests/`, `data/`, `tools/`, CI. All 49 tasks done | `c9954e8`, `2e28b40` |
 | 9 | Verify | – | [evaluation-report.md](specs/002-marine-medical-guidance-search/evaluation-report.md): tests, bilingual evaluation gates, manual and keyboard checks | `2e28b40` |
+| 10 | Secure | `/security-review` + `pip-audit` | [SECURITY-REVIEW.md](SECURITY-REVIEW.md): 1 HIGH (demo role header) + 5 hardening items; 5 fixed, 1 deferred; 0 CVEs; 8 regression tests | this branch |
 
 ### Moments worth showing
 
@@ -50,6 +65,9 @@ can be replayed in order.
   provision" label that the sources did not support. Principle I (grounded answers only) meant the
   rule had to change: labels now come only from a curated register. The decision is recorded in
   `research.md`.
+- **A SpecSuite lesson caught a real security issue.** MAAT-03 warned against trusting
+  caller-supplied identity. The security review found exactly that in the new code (the demo role
+  header). It is now off by default, tested and documented, with an Entra ID production fix.
 
 ---
 
@@ -59,6 +77,7 @@ can be replayed in order.
 python -m venv .venv; .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
 flask --app marine init-db
+$env:MARINE_DEMO_ROLES = "1"               # enables the demo role selector (localhost only; off by default)
 flask --app marine run                     # http://127.0.0.1:5000
 ```
 
@@ -91,12 +110,12 @@ To reset, run `Copy-Item data\corpus\passages\*.json data\mirror\` and then
 ### Test and evaluate
 
 ```powershell
-pytest                                     # 62 tests: unit, contract, integration (US1–US4)
+pytest                                     # 70 tests: unit, contract, integration (US1–US4), security
 python -m marine.evals --verbose           # gates: safety 100%, citation accuracy >= 95% per language
 python -m marine.evals --report report.md  # Markdown report
 ```
 
-Current results: **62 passed**. The evaluations **PASS**: 19 EN and 14 FR fabricated cases score
+Current results: **70 passed**. The evaluations **PASS**: 19 EN and 14 FR fabricated cases score
 100% on outcome, safety, citation accuracy and referral. [.github/workflows/ci.yml](.github/workflows/ci.yml)
 runs both and fails the build if a gate fails.
 
@@ -140,20 +159,22 @@ without changing the spec:
 | Agent | Deterministic tool orchestration | Foundry Agent Service (same tools) |
 | Composer | Extractive (verbatim passages) | GPT model constrained to cited passages |
 | Record store / source registry | SQLite | Cosmos DB |
-| Roles | `X-Demo-Role` header | Entra ID app roles |
+| Roles | `X-Demo-Role` header, only when `MARINE_DEMO_ROLES=1` on localhost | Entra ID app roles (SEC-01) |
 
 ## Repository layout
 
 ```text
 .specify/                 Spec Kit config, templates, scripts, constitution
-.github/skills/           Spec Kit commands as Copilot skills; workflows/ci.yml
+.github/skills/           Spec Kit commands as Copilot skills; workflows/ci.yml (pip-audit, tests, eval gates)
+docs/                     journey.html (visual explainer), DEMO-RUNBOOK.md, maat-to-marine-lineage.md
+SECURITY-REVIEW.md        security assessment, findings and fixes
 specs/002-…/              spec, plan, research, data model, contract, tasks, analysis, evaluation report
 marine/                   Flask app: agent, retrieval, composer, registry, store, API, UI
 data/corpus/              approved-source allow-list, curated passages, discrepancy register
 data/mirror/              offline refresh snapshots (+ _demo/ TEST COPY fixtures)
 data/evals/golden.json    bilingual golden set (fabricated)
 tools/curate_corpus.py    offline curation from allow-listed official URLs
-tests/                    unit, contract, integration tests
+tests/                    unit, contract, integration and security tests
 ```
 
 ## Known limits
@@ -166,6 +187,8 @@ tests/                    unit, contract, integration tests
 - **Source currency:** the official XML is current to 2023 (CSA 2001: 2023-06-28; MPR:
   2023-12-31), and TC notes that TP 11343 is being updated. Run `tools/curate_corpus.py` to
   refresh.
+- **Not production identity:** roles come from a demo header (SEC-01). Production needs Entra ID
+  app roles. Query hashes are not yet keyed with an HMAC (SEC-06).
 - **Not done yet:** a real screen-reader test, a contrast audit against the TC accessibility
   baseline, and running the CI workflow on GitHub or Azure DevOps.
 

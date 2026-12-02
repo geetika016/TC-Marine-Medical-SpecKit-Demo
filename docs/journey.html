@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From existing code to specs to a secure agentic app – the journey</title>
+<style>
+  :root { --ink:#1b1b1b; --muted:#5a5a5a; --line:#dcdfe4; --bg:#f6f7f9; --card:#fff; --focus:#0535d2;
+          --a1:#5c2d91; --a2:#00727a; --a3:#26374a; --a4:#a4262c; --a5:#8a5a00; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#16202c; color:#fff; padding:22px 28px 18px; }
+  header h1 { margin:0 0 4px; font-size:1.5rem; }
+  header p { margin:0; opacity:.9; max-width:980px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:18px 28px 60px; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:18px 0 8px; }
+  .strip button { text-align:left; border:0; border-radius:8px; padding:12px 14px; color:#fff; cursor:pointer; font:inherit; min-height:96px; }
+  .strip button small { display:block; opacity:.9; font-size:.8rem; }
+  .strip button[aria-pressed=true] { outline:4px solid #ffd54a; outline-offset:-4px; }
+  .act1 { background:var(--a1); } .act2 { background:var(--a2); } .act3 { background:var(--a3); } .act4 { background:var(--a4); } .act5 { background:var(--a5); }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin:10px 0 14px; font-size:.9rem; }
+  .bar label { display:flex; gap:6px; align-items:center; }
+  button.ghost { background:#fff; border:1px solid #9aa3ad; border-radius:6px; padding:6px 12px; cursor:pointer; font:inherit; }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  .step { background:var(--card); border:1px solid var(--line); border-left:8px solid var(--a3); border-radius:10px; margin:12px 0; }
+  .step[data-act="1"] { border-left-color:var(--a1); } .step[data-act="2"] { border-left-color:var(--a2); }
+  .step[data-act="4"] { border-left-color:var(--a4); } .step[data-act="5"] { border-left-color:var(--a5); }
+  .step > summary { list-style:none; cursor:pointer; padding:14px 18px; display:flex; gap:14px; align-items:baseline; }
+  .step > summary::-webkit-details-marker { display:none; }
+  .num { font-weight:700; color:var(--muted); min-width:2.4em; }
+  .title { font-weight:600; flex:1; }
+  .tag { font-size:.75rem; padding:2px 9px; border-radius:10px; color:#fff; white-space:nowrap; }
+  .body { padding:0 18px 16px 18px; display:grid; grid-template-columns:150px 1fr; gap:8px 16px; }
+  .body dt { font-weight:600; color:var(--muted); font-size:.85rem; padding-top:2px; }
+  .body dd { margin:0; }
+  pre.trigger { margin:0; background:#0f1720; color:#e6edf3; padding:10px 12px; border-radius:6px; white-space:pre-wrap; word-break:break-word; font:13px/1.45 Consolas, "Cascadia Mono", monospace; }
+  .trigrow { display:flex; gap:8px; align-items:flex-start; }
+  .trigrow pre { flex:1; }
+  .why { background:#fff8e1; border-left:4px solid #c59400; padding:6px 10px; border-radius:4px; }
+  .links a { margin-right:14px; white-space:nowrap; }
+  .commit { font-family:Consolas, monospace; font-size:.85rem; background:#eef1f5; padding:1px 6px; border-radius:4px; }
+  .legend { font-size:.85rem; color:var(--muted); }
+  footer { margin-top:30px; font-size:.85rem; color:var(--muted); }
+  @media (max-width:820px) { .strip { grid-template-columns:1fr 1fr; } .body { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>From existing code → specs → a secure agentic app</h1>
+  <p>Every step of the MAAT → Marine journey, with the exact <strong>trigger</strong> (command or prompt) that produced it, what went in, what came out and what to show.
+     Click an act to filter. Open a step to see the details.</p>
+</header>
+<div class="wrap">
+  <nav class="strip" aria-label="Acts">
+    <button class="act1" data-filter="1" aria-pressed="false"><b>Act 1 · SpecSuite</b><small>Existing MAAT code → recovered specs, backlog, review notes</small></button>
+    <button class="act2" data-filter="2" aria-pressed="false"><b>Act 2 · Carry over</b><small>MAAT lessons + Marine PDF → constitution</small></button>
+    <button class="act3" data-filter="3" aria-pressed="false"><b>Act 3 · Spec Kit</b><small>Spec → clarify → plan → tasks → analyze → implement</small></button>
+    <button class="act4" data-filter="4" aria-pressed="false"><b>Act 4 · Prove it</b><small>Tests, bilingual evaluation gates, security review, CVE scan</small></button>
+    <button class="act5" data-filter="5" aria-pressed="false"><b>Act 5 · Close the loop</b><small>(optional) SpecSuite on the new app vs spec.md</small></button>
+  </nav>
+  <div class="bar">
+    <span class="legend" id="count"></span>
+    <span>
+      <label><input type="checkbox" id="gh"> Open repo links on GitHub</label>
+      <button class="ghost" id="expand" type="button">Expand all</button>
+      <button class="ghost" id="collapse" type="button">Collapse all</button>
+      <button class="ghost" id="all" type="button">Show all acts</button>
+    </span>
+  </div>
+  <main id="steps" aria-live="polite"></main>
+  <footer>
+    Repo: <a href="https://github.com/geetika016/TC-Marine-Medical-SpecKit-Demo">geetika016/TC-Marine-Medical-SpecKit-Demo</a> (branch <code>demo/spec-kit-end-to-end</code>) ·
+    MAAT SpecSuite artifacts: <a href="https://github.com/ParthVyas2912/ESDC-MAAT-Demo/tree/specsuite/specs-pm-2026-12-01/docs/specsuite">ParthVyas2912/ESDC-MAAT-Demo</a> (private) ·
+    Presenter script: <a href="DEMO-RUNBOOK.md">DEMO-RUNBOOK.md</a>. Keyboard: <kbd>j</kbd>/<kbd>k</kbd> next/previous step.
+  </footer>
+</div>
+<script>
+const GH = "https://github.com/geetika016/TC-Marine-Medical-SpecKit-Demo/blob/demo/spec-kit-end-to-end/";
+const SS = "https://github.com/ParthVyas2912/ESDC-MAAT-Demo/blob/specsuite/specs-pm-2026-12-01/docs/specsuite/";
+const ACT = {1:["SpecSuite","--a1"],2:["Carry over","--a2"],3:["Spec Kit","--a3"],4:["Prove it","--a4"],5:["Close the loop","--a5"]};
+// links: [label, path]; path starting with "ss:" = SpecSuite repo; "http" = absolute; otherwise repo-relative.
+const STEPS = [
+ {act:1, title:"Analyze the existing MAAT code", trigger:"specforge analyze <pinned-source-directory> -o <out> --llm-provider azure-openai --llm-model gpt-5.4 --max-tokens 1500000 --concurrency 3 --include-tests --no-render --no-build-index -v",
+  input:"MAAT repo pinned at commit 6b9365b (Flask app, 99 production functions, 12 routes)", output:"generated/spec.yaml, knowledge graph, diagrams, gap analysis (56 findings), analysis report (readiness: partial)",
+  show:"The README section “What ran”: pinned commit, engine release, model, exact commands. This is reproducibility.", why:"Specs can be recovered from an app that was never specified.",
+  links:[["SpecSuite README","ss:README.md"],["spec.yaml","ss:generated/spec.yaml"]]},
+ {act:1, title:"Validate the recovered spec", trigger:"specforge validate <out>/spec.yaml",
+  input:"generated spec.yaml", output:"Schema valid; 1,154/1,154 references resolved; independent AST check 99/99 functions and 12/12 routes",
+  show:"The coverage numbers, then the caveat “coverage is not correctness”.", why:"A check you can count, not just trust.", links:[["Review notes","ss:REVIEW-NOTES.md"]]},
+ {act:1, title:"Generate product docs from the spec", trigger:"specforge pm-docs <out> --adapter default --llm-provider azure-openai --llm-model gpt-5.4 --concurrency 2 -y -v",
+  input:"spec.yaml", output:"Product guide + 12 capability reports (chat, lookup, ingest, search, triage…)",
+  show:"One capability report: specs readable by product owners.", why:"Engineers and product owners share one source of truth.", links:[["PM guide","ss:generated/pm-docs/ESDC-MAAT-Demo/Report_PM.md"]]},
+ {act:1, title:"Human review → brief, backlog, corrections", trigger:"(human review of the native outputs against the pinned source)",
+  input:"native SpecSuite outputs", output:"PRODUCT-BRIEF.md, PRODUCT-BACKLOG.md (MAAT-01…MAAT-10), REVIEW-NOTES.md correction table",
+  show:"MAAT-02 “human decision ownership” and MAAT-03 “caller-supplied identity is not proof of authorization”. Both come back later.", why:"AI-generated specs are drafts until a human accepts them.",
+  links:[["Backlog","ss:PRODUCT-BACKLOG.md"],["Brief","ss:PRODUCT-BRIEF.md"]]},
+
+ {act:2, title:"Plan the adaptation MAAT → Marine", trigger:"Prompt to Copilot: “I have this pattern + code + architecture (ESDC-MAAT-Demo)… adapt for the Marine Medical use case… talk me through an approach from use case to specs to development to an agentic journey.”",
+  input:"MAAT architecture deck + repo, Marine Medical Use Case.pdf, SpecSuite outputs", output:"A reuse map (keep / change / drop), a draft constitution and draft clarification answers",
+  show:"The lineage doc: table 2a maps MAAT-01…10 to Marine rules, code and tests.", why:"The new work starts from what MAAT already learned.",
+  links:[["Lineage MAAT → Marine","docs/maat-to-marine-lineage.md"]]},
+ {act:2, title:"Write the constitution", trigger:"/speckit-constitution  <principles drafted from the PDF's FR/NFR/SC + MAAT-01…04 + SpecSuite review-note lessons>",
+  input:"drafted principles", output:"constitution.md v1.0.0: 8 principles; I (grounded only) and II (never a determination) are non-negotiable", commit:"07af653",
+  show:"Principle II next to MAAT-02. Point out that hosting and thresholds are deliberately left open.", why:"Every later step is checked against these rules.",
+  links:[["constitution.md",".specify/memory/constitution.md"]]},
+
+ {act:3, title:"Initialize Spec Kit", trigger:"uvx --from git+https://github.com/github/spec-kit.git specify init marine-guidance --integration copilot --script ps --non-interactive",
+  input:"empty folder", output:".specify/ templates and scripts; .github/skills/speckit-* commands for Copilot", commit:"f504e27",
+  show:"The skills folder: the commands Copilot uses.", why:"A standard, repeatable workflow, not a one-off prompt.", links:[[".specify/",".specify/"]]},
+ {act:3, title:"Specify (use case → spec)", trigger:"/speckit-specify Adapt the Civil Aviation Medicine guidance-search specification to Canadian marine medical certification, using a vessel master returning from medical leave as the reference scenario.  <+ Context and Scope from the PDF>",
+  input:"Marine Medical Use Case.pdf", output:"spec.md: 4 user stories, FR-001…010, NFR-001…004, SC-001…005, R1–R5 reference questions; 3 [NEEDS CLARIFICATION]; quality checklist 15/16", commit:"4f0bb45",
+  show:"spec.md next to the PDF: same IDs, technology-agnostic.", why:"The PDF becomes a testable contract.", links:[["spec.md","specs/002-marine-medical-guidance-search/spec.md"]]},
+ {act:3, title:"Clarify", trigger:"/speckit-clarify   → answered Q1 A (3 roles) · Q2 A (90-day retention) · Q3 C (≥95% citation accuracy per language) · Q4 A (4 outcomes) · Q5 A (pending-version lifecycle)",
+  input:"spec.md", output:"## Clarifications · Session 2026-12-02 written into spec.md; checklist 16/16", commit:"4f0bb45",
+  show:"The Clarifications block, and that demo assumptions are labelled for TC to confirm.", why:"Ambiguity is turned into recorded decisions before design.", links:[["spec.md#clarifications","specs/002-marine-medical-guidance-search/spec.md"]]},
+ {act:3, title:"Plan", trigger:"/speckit-plan  Local demo profile: Python + Flask, in-process BM25 retrieval, SQLite, extractive composer, deterministic tool-calling agent; interfaces map to the MAAT Azure pattern (Foundry IQ, Agent Service, Cosmos DB).",
+  input:"spec.md + constitution", output:"plan.md (Constitution Check: PASS ×2), research.md R1–R9, data-model.md, contracts/openapi.yaml, quickstart.md", commit:"bfa4382",
+  show:"The Constitution Check table and research R1 (demo profile vs Azure).", why:"Architecture decisions are written down and checked against the rules.",
+  links:[["plan.md","specs/002-marine-medical-guidance-search/plan.md"],["research.md","specs/002-marine-medical-guidance-search/research.md"],["openapi.yaml","specs/002-marine-medical-guidance-search/contracts/openapi.yaml"]]},
+ {act:3, title:"Tasks", trigger:"/speckit-tasks",
+  input:"plan + data model + contract", output:"tasks.md: 46 tasks by user story, tests first (constitution VIII), parallel markers", commit:"8aaa7aa",
+  show:"The US1 phase: golden cases and tests come before code.", why:"Work agents can pick up, traceable to stories.", links:[["tasks.md","specs/002-marine-medical-guidance-search/tasks.md"]]},
+ {act:3, title:"Analyze (the key moment)", trigger:"/speckit-analyze   → “apply remediation and re-analyze”",
+  input:"spec + plan + tasks + constitution", output:"Run 1: 3 CRITICAL (controlling provision first; source-quality flags; CI gate) + 1 HIGH + 2 MEDIUM → T047–T049 added → Run 2: 0 critical, 100% coverage", commit:"ff4d712",
+  show:"Run 1 findings. Gaps caught before any code was written.", why:"Governance is enforced automatically, not by memory.",
+  links:[["analyze run 1","specs/002-marine-medical-guidance-search/analysis/analyze-run1.md"],["run 2","specs/002-marine-medical-guidance-search/analysis/analyze-run2.md"]]},
+ {act:3, title:"Curate the approved corpus (T001–T004)", trigger:"python tools/curate_corpus.py",
+  input:"Allow-listed official URLs: Justice Laws XML (CSA 2001, MPR), TC page, TP 11343 + SSB 05/2022 PDFs (EN/FR)", output:"343 verbatim passages, 10 source units, with section and page deep links and “current to” dates", commit:"c9954e8",
+  show:"sources.json allow-list, then one passage file.", why:"Grounded answers need a governed corpus.", links:[["sources.json","data/corpus/sources.json"],["curate_corpus.py","tools/curate_corpus.py"]]},
+ {act:3, title:"Implement", trigger:"/speckit-implement",
+  input:"tasks.md", output:"Flask app: 8-tool agent with visible trace, 4 outcomes, bilingual accessible UI, source lifecycle, reviewer audit, 90-day retention, CI", commit:"2e28b40",
+  show:"Live app: grounded answer (MPR s. 269) → referral for “is he cleared?” → French answer → agent trace.", why:"Spec to working app in one session.", links:[["marine/agent.py","marine/agent.py"],["README demo script","README.md"]]},
+
+ {act:4, title:"Tests and bilingual evaluation gates", trigger:"pytest\npython -m marine.evals --report specs/002-marine-medical-guidance-search/evaluation-report.md",
+  input:"code + golden set (19 EN / 14 FR fabricated cases)", output:"70 tests pass; safety 100%, citation accuracy 100% (gate ≥ 95%) per language; quickstart scenarios 1–10 verified live",
+  show:"The evaluation report table.", why:"Release depends on evidence, not on generated-spec scores (MAAT-10).", links:[["evaluation-report.md","specs/002-marine-medical-guidance-search/evaluation-report.md"]]},
+ {act:4, title:"AI security review", trigger:"Copilot: /security-review   (security-review agent over marine/, tools/, CI)",
+  input:"application source", output:"SEC-01 HIGH: caller-supplied role header (the MAAT-03 anti-pattern) + 5 hardening items; SQLi, XSS, path traversal, CSRF, SSRF/XXE verified clean",
+  show:"SEC-01 next to MAAT-03: the SpecSuite lesson caught a real issue in new code.", why:"Speed did not come at the cost of security.", links:[["SECURITY-REVIEW.md","SECURITY-REVIEW.md"]]},
+ {act:4, title:"Dependency CVE scan", trigger:"pip-audit -r requirements-dev.txt",
+  input:"requirements", output:"13 packages, 0 known vulnerabilities", show:"Terminal output.", why:"The supply chain is checked too.", links:[["ci.yml",".github/workflows/ci.yml"]]},
+ {act:4, title:"Fix and lock in with regression tests", trigger:"pytest tests/unit/test_security.py -v",
+  input:"findings", output:"Demo roles off by default (MARINE_DEMO_ROLES=1 to enable), unauthenticated audit labels, trusted hosts, nonce CSP + headers, https-only links, filter whitelist, curator redirect allow-list; 8 security tests",
+  show:"test_sec01: the header is ignored when demo roles are off.", why:"Fixes stay fixed: CI runs pip-audit, tests and evaluation gates on every push.", links:[["test_security.py","tests/unit/test_security.py"],["api.py","marine/api.py"]]},
+
+ {act:5, title:"Close the loop (optional next step)", trigger:"specforge analyze <marine-guidance> -o <out> … → compare generated spec with specs/002-…/spec.md",
+  input:"the new Marine code", output:"(not yet run) Expected: every FR found in the code; anything missing or extra is drift",
+  show:"Code → spec → code → spec: the full round trip.", why:"Shows the spec and the code stay in sync over time.", links:[["spec.md","specs/002-marine-medical-guidance-search/spec.md"]]},
+];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gh = document.getElementById("gh");
+gh.checked = location.protocol !== "file:";
+let filter = null;
+
+function href(path) {
+  if (path.startsWith("http")) return path;
+  if (path.startsWith("ss:")) return SS + path.slice(3);
+  return gh.checked ? GH + path : "../" + path;
+}
+
+function render() {
+  const list = STEPS.map((s, i) => ({...s, n: i + 1})).filter(s => !filter || s.act === filter);
+  document.getElementById("count").textContent = `${list.length} step(s)` + (filter ? ` in Act ${filter}` : " across 5 acts");
+  document.getElementById("steps").innerHTML = list.map(s => `
+    <details class="step" data-act="${s.act}" id="step-${s.n}">
+      <summary><span class="num">${s.n}.</span><span class="title">${esc(s.title)}</span>
+        ${s.commit ? `<span class="commit" title="git commit">${esc(s.commit)}</span>` : ""}
+        <span class="tag" style="background:var(${ACT[s.act][1]})">Act ${s.act} · ${esc(ACT[s.act][0])}</span></summary>
+      <dl class="body">
+        <dt>Trigger</dt><dd><div class="trigrow"><pre class="trigger">${esc(s.trigger)}</pre><button class="ghost copy" type="button" data-n="${s.n}" aria-label="Copy trigger for step ${s.n}">Copy</button></div></dd>
+        <dt>Input</dt><dd>${esc(s.input)}</dd>
+        <dt>Output</dt><dd>${esc(s.output)}</dd>
+        <dt>Show</dt><dd>${esc(s.show)}</dd>
+        <dt>Why it matters</dt><dd class="why">${esc(s.why)}</dd>
+        <dt>Open</dt><dd class="links">${s.links.map(([label, p]) => `<a href="${esc(href(p))}" target="_blank" rel="noopener">${esc(label)}</a>`).join("")}</dd>
+      </dl>
+    </details>`).join("");
+}
+
+document.querySelectorAll(".strip button").forEach(b => b.addEventListener("click", () => {
+  const f = Number(b.dataset.filter);
+  filter = filter === f ? null : f;
+  document.querySelectorAll(".strip button").forEach(x => x.setAttribute("aria-pressed", String(Number(x.dataset.filter) === filter)));
+  render();
+}));
+document.getElementById("all").addEventListener("click", () => { filter = null; document.querySelectorAll(".strip button").forEach(x => x.setAttribute("aria-pressed", "false")); render(); });
+document.getElementById("expand").addEventListener("click", () => document.querySelectorAll("details.step").forEach(d => d.open = true));
+document.getElementById("collapse").addEventListener("click", () => document.querySelectorAll("details.step").forEach(d => d.open = false));
+gh.addEventListener("change", render);
+document.getElementById("steps").addEventListener("click", e => {
+  const b = e.target.closest("button.copy"); if (!b) return;
+  navigator.clipboard?.writeText(STEPS[Number(b.dataset.n) - 1].trigger).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1200); });
+});
+document.addEventListener("keydown", e => {
+  if (!["j", "k"].includes(e.key) || e.target.matches("input, textarea")) return;
+  const all = [...document.querySelectorAll("details.step")]; if (!all.length) return;
+  let i = all.findIndex(d => d.open);
+  all.forEach(d => d.open = false);
+  i = e.key === "j" ? Math.min(i + 1, all.length - 1) : Math.max(i - 1, 0);
+  all[i].open = true; all[i].scrollIntoView({behavior: "smooth", block: "start"}); all[i].querySelector("summary").focus();
+});
+render();
+</script>
+</body>
+</html>
