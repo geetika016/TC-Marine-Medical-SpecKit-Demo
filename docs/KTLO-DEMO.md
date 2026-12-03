@@ -78,7 +78,9 @@ Show the change in VS Code or on github.com:
 git checkout -b ktlo-001-ssb-reissue
 ```
 
-Edit `specs/002-marine-medical-guidance-search/spec.md`.
+Edit `specs/002-marine-medical-guidance-search/spec.md` (or, to skip typing, run
+`git checkout d70e2a5 -- specs/002-marine-medical-guidance-search/spec.md`, the same edit
+prepared on `ktlo-001-backup`).
 
 In **Approved source register**, replace the M7 row with:
 
@@ -93,7 +95,8 @@ In **Source change log**, add:
 ```
 
 ```powershell
-git commit -am "spec(KTLO-001): SSB 05/2022 re-issued at a new approved location"
+git add specs/002-marine-medical-guidance-search/spec.md   # only the spec: data/mirror was changed in step 1
+git commit -m "spec(KTLO-001): SSB 05/2022 re-issued at a new approved location"
 git push -u origin ktlo-001-ssb-reissue
 gh pr create --base demo/spec-kit-end-to-end --title "KTLO-001: SSB 05/2022 re-issued (spec change)" --body-file docs/ktlo-001-pr-body.md
 ```
