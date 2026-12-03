@@ -13,7 +13,7 @@ sends questions about an individual to the right human authority.
 > fabricated test scenarios only. The requirements are a *discovery draft*, not approved TC
 > requirements.
 
-## The big picture: four acts
+## The big picture: five acts
 
 | Act | What happens | Start here |
 |-----|--------------|-----------|
@@ -21,6 +21,7 @@ sends questions about an individual to the right human authority.
 | **2. Carry the lessons over** | MAAT's backlog gates, review lessons and architecture shaped the Marine constitution. The Marine **requirements** come from the use-case PDF. | [docs/maat-to-marine-lineage.md](docs/maat-to-marine-lineage.md) |
 | **3. Spec → app** | **Spec Kit** took the PDF to a working, tested, bilingual agentic Flask app, one commit per step | [Journey table below](#the-journey-use-case--spec--code--agent) |
 | **4. Prove it** | Tests, bilingual evaluation gates, an AI security review and a CVE scan. The MAAT-03 lesson caught a real issue (SEC-01). | [SECURITY-REVIEW.md](SECURITY-REVIEW.md), [evaluation-report.md](specs/002-marine-medical-guidance-search/evaluation-report.md) |
+| **5. Keep it running (KTLO)** | A source is re-issued at a new location. Trigger → Trace → **spec changes first** (human gate) → `@copilot` makes code conform on the PR (human gate) → refresh, approve, replay. `test_spec_consistency` keeps the spec's approved source register and the code identical. | [docs/KTLO-DEMO.md](docs/KTLO-DEMO.md) |
 
 **Presenting?** Open [docs/journey.html](docs/journey.html) in a browser. It shows every step with
 its exact trigger (command or prompt), input, output and links. Use

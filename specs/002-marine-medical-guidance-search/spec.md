@@ -327,3 +327,24 @@ subject matter, not prior agreement to these features.
     Examinations: A Physician Guide* (English and French PDFs).
   - **M7** Transport Canada: Ship Safety Bulletin 05/2022 (domestic voyage certificate validity
     and scope, including the STCW comparison and the separate pilotage regime).
+
+### Approved source register
+
+The only locations the system may fetch (FR-008). A change to this table is a **spec change**:
+the content owner approves it before any code or data change (KTLO path). The test
+`tests/unit/test_spec_consistency.py` fails while `data/corpus/sources.json` disagrees with
+this table.
+
+| Ref | Source key | Approved location (EN) | Approved location (FR) |
+|-----|------------|------------------------|------------------------|
+| M1 | `csa-2001` | https://laws-lois.justice.gc.ca/eng/XML/C-10.15.xml | https://laws-lois.justice.gc.ca/fra/XML/C-10.15.xml |
+| M2–M4 | `mpr` | https://laws-lois.justice.gc.ca/eng/XML/SOR-2007-115.xml | https://laws-lois.justice.gc.ca/fra/XML/DORS-2007-115.xml |
+| M5 | `tc-mmc-howto` | https://tc.canada.ca/en/marine-transportation/marine-training-certification-individuals/marine-medical-fitness-examiner-information/how-obtain-canadian-marine-medical-certificate | https://tc.canada.ca/fr/transport-maritime/formation-certification-maritime-particuliers/aptitude-medicale-informations-medecins-examinateurs-marine/comment-obtenir-certificat-medical-maritime-canadien |
+| M6 | `tp-11343` | https://tc.canada.ca/sites/default/files/2023-01/TP11343E.pdf | https://tc.canada.ca/sites/default/files/2023-01/TP11343F.pdf |
+| M7 | `ssb-05-2022` | https://tc.canada.ca/sites/default/files/2022-03/SSB-05-2022E.pdf | https://tc.canada.ca/sites/default/files/2022-03/SSB-05-2022F.pdf |
+
+### Source change log
+
+| Change | Date | Source | What changed | Approved by |
+|--------|------|--------|--------------|-------------|
+| – | 2026-12-01 | all | Initial register | Discovery draft (TC approval pending) |

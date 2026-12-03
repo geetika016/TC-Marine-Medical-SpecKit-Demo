@@ -49,6 +49,9 @@ class SourceRegistry:
                 for lang in langs:
                     unit_id = f"{src['source_key']}:{lang}"
                     if conn.execute("SELECT 1 FROM sources WHERE unit_id = ?", (unit_id,)).fetchone():
+                        # An approved allow-list change (spec register → sources.json) takes effect on start-up.
+                        conn.execute("UPDATE sources SET approved_url = ?, title = ? WHERE unit_id = ?",
+                                     (src["approved_url"][lang], src["title"][lang], unit_id))
                         continue
                     other = [x for x in langs if x != lang]
                     conn.execute(
@@ -176,6 +179,13 @@ class SourceRegistry:
                 raise ValueError("snapshot contains empty passages")
         except Exception as exc:
             return RefreshResult.FAILED, f"Snapshot could not be read or verified: {exc}", None
+        approved = conn.execute("SELECT approved_url FROM sources WHERE unit_id = ?", (unit_id,)).fetchone()["approved_url"]
+        location = unit.get("approved_url")
+        if location and location != approved:
+            # FR-008: a new location is a spec change first (Approved source register), never an automatic switch.
+            return (RefreshResult.FAILED,
+                    f"Source moved to a location that is not on the approved register: {location} "
+                    f"(approved: {approved}). Update the spec register first (FR-008).", None)
         digest = canonical_hash(unit["passages"])
         known = conn.execute(
             "SELECT version_id FROM versions WHERE unit_id = ? AND content_sha256 = ? AND approval_status IN ('approved','pending')",

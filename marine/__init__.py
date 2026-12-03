@@ -103,4 +103,24 @@ def create_app(overrides: dict | None = None) -> Flask:
         n = store.purge(days) if days is not None else store.purge()
         click.echo(f"Purged {n} answer record(s).")
 
+    @app.cli.command("trace")
+    @click.argument("source_key")
+    def trace_cmd(source_key: str) -> None:
+        """KTLO Trace: requirements, evaluation cases, tests, answers and versions a source touches."""
+        from .ktlo import render_trace, trace
+        svc = app.extensions["marine"]
+        click.echo(render_trace(trace(source_key, svc.registry, svc.store)))
+
+    @app.cli.command("replay")
+    @click.option("--source", "source_key", default=None, help="Only prompts that cited this source.")
+    @click.option("--report", type=click.Path(), default=None, help="Write a Markdown table here.")
+    def replay_cmd(source_key: str | None, report: str | None) -> None:
+        """KTLO Prove: re-run saved (flagged) prompts and compare cited versions before/after."""
+        from .ktlo import render_replay, replay
+        svc = app.extensions["marine"]
+        table = render_replay(replay(svc.agent, svc.store, source_key))
+        click.echo(table)
+        if report:
+            Path(report).write_text(table + "\n", encoding="utf-8")
+
     return app
