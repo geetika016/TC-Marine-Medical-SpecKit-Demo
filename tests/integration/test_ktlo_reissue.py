@@ -7,8 +7,9 @@ from pathlib import Path
 import pytest
 
 from marine import create_app
-from marine.config import MIRROR_DIR, SOURCES_PATH
+from marine.config import MIRROR_DIR
 from marine.ktlo import render_trace, replay, trace
+from tests.conftest import baseline_world
 
 OWNER, STAFF = {"X-Demo-Role": "content_owner"}, {"X-Demo-Role": "staff"}
 Q = {"question": "Which expiry date applies to voyages where the STCW Convention applies?",
@@ -18,10 +19,7 @@ NEW_EN = "https://tc.canada.ca/sites/default/files/TEST-COPY-2026-11/SSB-05-2022
 
 @pytest.fixture()
 def ktlo(tmp_path: Path):
-    mirror = tmp_path / "mirror"
-    shutil.copytree(MIRROR_DIR, mirror)
-    sources = tmp_path / "sources.json"
-    shutil.copy(SOURCES_PATH, sources)
+    mirror, sources = baseline_world(tmp_path)  # always rehearse from the pre-KTLO-001 state
     overrides = {"TESTING": True, "DEMO_ROLES": True, "DATABASE": str(tmp_path / "k.db"),
                  "MIRROR_DIR": str(mirror), "SOURCES_PATH": str(sources)}
     app = create_app(overrides)

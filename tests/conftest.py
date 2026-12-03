@@ -1,18 +1,36 @@
+import json
 import shutil
 from pathlib import Path
 
 import pytest
 
 from marine import create_app
-from marine.config import MIRROR_DIR
+from marine.config import MIRROR_DIR, PASSAGES_DIR, SOURCES_PATH
+
+
+def baseline_world(tmp_path: Path) -> tuple[Path, Path]:
+    """A pristine simulated web plus an allow-list pinned to it, so behaviour tests don't depend on
+    local demo state or on later approved-register changes (KTLO)."""
+    mirror = tmp_path / "mirror"
+    shutil.copytree(MIRROR_DIR, mirror)
+    located: dict[str, dict[str, str]] = {}
+    for snap in PASSAGES_DIR.glob("*.json"):
+        shutil.copy(snap, mirror / snap.name)
+        key, lang = snap.stem.rsplit(".", 1)
+        located.setdefault(key, {})[lang] = json.loads(snap.read_text(encoding="utf-8"))["approved_url"]
+    data = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+    for s in data["sources"]:
+        s["approved_url"] = located.get(s["source_key"], s["approved_url"])
+    sources = tmp_path / "sources.json"
+    sources.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return mirror, sources
 
 
 @pytest.fixture()
 def app(tmp_path: Path):
-    mirror = tmp_path / "mirror"
-    shutil.copytree(MIRROR_DIR, mirror)
+    mirror, sources = baseline_world(tmp_path)
     app = create_app({"TESTING": True, "DEMO_ROLES": True, "DATABASE": str(tmp_path / "test.db"),
-                      "MIRROR_DIR": str(mirror)})
+                      "MIRROR_DIR": str(mirror), "SOURCES_PATH": str(sources)})
     app.config["TEST_MIRROR"] = mirror
     yield app
 
