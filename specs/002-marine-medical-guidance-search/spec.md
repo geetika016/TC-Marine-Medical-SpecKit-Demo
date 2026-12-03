@@ -341,10 +341,11 @@ this table.
 | M2–M4 | `mpr` | https://laws-lois.justice.gc.ca/eng/XML/SOR-2007-115.xml | https://laws-lois.justice.gc.ca/fra/XML/DORS-2007-115.xml |
 | M5 | `tc-mmc-howto` | https://tc.canada.ca/en/marine-transportation/marine-training-certification-individuals/marine-medical-fitness-examiner-information/how-obtain-canadian-marine-medical-certificate | https://tc.canada.ca/fr/transport-maritime/formation-certification-maritime-particuliers/aptitude-medicale-informations-medecins-examinateurs-marine/comment-obtenir-certificat-medical-maritime-canadien |
 | M6 | `tp-11343` | https://tc.canada.ca/sites/default/files/2023-01/TP11343E.pdf | https://tc.canada.ca/sites/default/files/2023-01/TP11343F.pdf |
-| M7 | `ssb-05-2022` | https://tc.canada.ca/sites/default/files/2022-03/SSB-05-2022E.pdf | https://tc.canada.ca/sites/default/files/2022-03/SSB-05-2022F.pdf |
+| M7 | `ssb-05-2022` | https://tc.canada.ca/sites/default/files/TEST-COPY-2026-11/SSB-05-2022E-r1.pdf | https://tc.canada.ca/sites/default/files/TEST-COPY-2026-11/SSB-05-2022F-r1.pdf |
 
 ### Source change log
 
 | Change | Date | Source | What changed | Approved by |
 |--------|------|--------|--------------|-------------|
 | – | 2026-12-01 | all | Initial register | Discovery draft (TC approval pending) |
+| KTLO-001 | 2026-12-01 | M7 `ssb-05-2022` | Re-issued at a new location (TEST COPY, Revision 1); wording unchanged | Content owner (demo) |
