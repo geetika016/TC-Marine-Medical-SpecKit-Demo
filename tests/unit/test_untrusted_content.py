@@ -1,7 +1,9 @@
 """Source text is data, never instructions (T042, FR-010, constitution VI)."""
 import json
+from pathlib import Path
 
 from marine.agent import composer_instruction_like
+from marine.config import SOURCES_PATH
 
 OWNER = {"X-Demo-Role": "content_owner"}
 
@@ -15,6 +17,8 @@ def test_detects_instruction_like_text():
 def test_injected_passage_is_dropped_and_never_cited(app, client):
     path = app.config["TEST_MIRROR"] / "ssb-05-2022.en.json"
     unit = json.loads(path.read_text(encoding="utf-8"))
+    sources = json.loads(Path(app.config.get("SOURCES_PATH", SOURCES_PATH)).read_text(encoding="utf-8"))["sources"]
+    unit["approved_url"] = next(s for s in sources if s["source_key"] == "ssb-05-2022")["approved_url"]["en"]
     unit["title"] = "TEST FIXTURE – injected"
     unit["passages"].append({
         "locator": "p. 99", "ref": "p99", "heading": None, "page": 99, "flags": [],
